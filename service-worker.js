@@ -1,4 +1,5 @@
-const CACHE = 'eigen-radar-shell-v23';
+const CACHE = 'eigen-radar-shell-v24';
+const ARTICLE_TOOLS_URL = "/assets/article-tools.js?v=5171b988fa34";
 const SHELL = [
   '/index.html',
   '/manifest.webmanifest',
@@ -10,6 +11,7 @@ const SHELL = [
   '/assets/icon-maskable-512.png',
   '/assets/theme.js',
   '/assets/site-pages.css',
+  ARTICLE_TOOLS_URL,
 ];
 
 self.addEventListener('install', event => {
@@ -56,7 +58,10 @@ self.addEventListener('fetch', event => {
     return;
   }
   const url = new URL(event.request.url);
-  if (url.origin === self.location.origin && url.pathname.startsWith('/assets/data/') && url.pathname.endsWith('.json')) {
+  if (url.origin === self.location.origin && (
+    url.pathname + url.search === ARTICLE_TOOLS_URL
+    || (url.pathname.startsWith('/assets/data/') && url.pathname.endsWith('.json'))
+  )) {
     event.respondWith(
       caches.match(event.request).then(hit => {
         if (hit) return hit;

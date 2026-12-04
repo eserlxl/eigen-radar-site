@@ -1,4 +1,47 @@
 (() => {
+  function articleTextParts(article) {
+    return [...article.querySelectorAll(
+      '.article-header h1,.article-header .deck,.article-body h2,.article-body p'
+    )].map(node => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll('.citation').forEach(marker => marker.remove());
+      return copy.textContent.trim();
+    }).filter(Boolean);
+  }
+
+  const canClipboard = Boolean(
+    navigator.clipboard
+    && typeof navigator.clipboard.writeText === 'function'
+  );
+  const canLegacyCopy = typeof document.execCommand === 'function';
+
+  async function copyToClipboard(text, button) {
+    if (canClipboard) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (error) {
+        if (!canLegacyCopy) throw error;
+      }
+    }
+    if (!canLegacyCopy) throw new Error('copy unavailable');
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(field);
+    let copied = false;
+    try {
+      field.focus();
+      field.select();
+      copied = document.execCommand('copy');
+    } finally {
+      field.remove();
+      button.focus();
+    }
+    if (!copied) throw new Error('copy failed');
+  }
+
   document.querySelectorAll('[data-writer-history]').forEach(root => {
     const label = root.querySelector('label[for="writer-history-select"]');
     const select = root.querySelector('[data-writer-history-select]');
@@ -12,16 +55,12 @@
     select.hidden = false;
     if (fallback) fallback.hidden = true;
   });
-})();
 
-(() => {
   document.querySelectorAll('[data-article-print]').forEach(button => {
     button.addEventListener('click', () => window.print());
     button.hidden = false;
   });
-})();
 
-(() => {
   document.querySelectorAll('[data-brief-listen]').forEach(root => {
     if (!('speechSynthesis' in window)
         || !('SpeechSynthesisUtterance' in window)) return;
@@ -33,13 +72,7 @@
     const output = root.querySelector('[data-brief-listen-rate-value]');
     if (!article || !button || !icon || !label || !rate || !output) return;
 
-    const parts = [...article.querySelectorAll(
-      '.article-header h1,.article-header .deck,.article-body h2,.article-body p'
-    )].map(node => {
-      const copy = node.cloneNode(true);
-      copy.querySelectorAll('.citation').forEach(marker => marker.remove());
-      return copy.textContent.trim();
-    }).filter(Boolean);
+    const parts = articleTextParts(article);
     if (!parts.length) return;
 
     const synth = window.speechSynthesis;
@@ -163,19 +196,48 @@
     setState(false);
     root.hidden = false;
   });
-})();
 
-(() => {
+  document.querySelectorAll('[data-article-copy]').forEach(button => {
+    if (!canClipboard && !canLegacyCopy) return;
+    const article = button.closest('article');
+    const icon = button.querySelector('[aria-hidden]');
+    const status = button.parentElement.querySelector('[data-article-copy-status]');
+    if (!article || !icon || !status) return;
+    const copyLabel = button.getAttribute('aria-label');
+    let resetTimer = 0;
+    button.addEventListener('click', async () => {
+      const text = articleTextParts(article).join('\n\n');
+      if (!text) return;
+      let copied = false;
+      try {
+        await copyToClipboard(text, button);
+        copied = true;
+      } catch {}
+      clearTimeout(resetTimer);
+      const message = copied ? button.dataset.copiedLabel : button.dataset.failedLabel;
+      icon.textContent = copied ? '✓' : message;
+      button.setAttribute('aria-label', message);
+      button.title = message;
+      button.classList.toggle('is-confirmed', copied);
+      button.classList.toggle('is-error', !copied);
+      status.textContent = '';
+      requestAnimationFrame(() => { status.textContent = message; });
+      resetTimer = setTimeout(() => {
+        icon.textContent = '📋';
+        button.setAttribute('aria-label', copyLabel);
+        button.title = copyLabel;
+        button.classList.remove('is-confirmed', 'is-error');
+        status.textContent = '';
+      }, 2000);
+    });
+    button.hidden = false;
+  });
+
   document.querySelectorAll('[data-brief-share]').forEach(button => {
     const label = button.querySelector('[data-brief-share-label]');
     const status = button.parentElement.querySelector('[data-brief-share-status]');
     if (!label || !status) return;
     const canNativeShare = typeof navigator.share === 'function';
-    const canClipboard = Boolean(
-      navigator.clipboard
-      && typeof navigator.clipboard.writeText === 'function'
-    );
-    const canLegacyCopy = typeof document.execCommand === 'function';
     if (!canNativeShare && !canClipboard && !canLegacyCopy) return;
 
     let resetTimer = 0;
@@ -197,33 +259,6 @@
       });
       resetTimer = setTimeout(restore, 2000);
     };
-    const copyUrl = async url => {
-      if (canClipboard) {
-        try {
-          await navigator.clipboard.writeText(url);
-          return;
-        } catch (error) {
-          if (!canLegacyCopy) throw error;
-        }
-      }
-      if (!canLegacyCopy) throw new Error('copy unavailable');
-      const field = document.createElement('textarea');
-      field.value = url;
-      field.setAttribute('readonly', '');
-      field.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
-      document.body.appendChild(field);
-      let copied = false;
-      try {
-        field.focus();
-        field.select();
-        copied = document.execCommand('copy');
-      } finally {
-        field.remove();
-        button.focus();
-      }
-      if (!copied) throw new Error('copy failed');
-    };
-
     button.addEventListener('click', async () => {
       // Scope the headline to the enclosing article, not to main: a page that ever
       // carries more than one article would otherwise share the first one's title.
@@ -239,7 +274,7 @@
           await navigator.share(payload);
           return;
         }
-        await copyUrl(payload.url);
+        await copyToClipboard(payload.url, button);
         feedback(button.dataset.copiedLabel, 'is-confirmed');
       } catch (error) {
         if (error && error.name === 'AbortError') return;
@@ -248,7 +283,7 @@
           return;
         }
         try {
-          await copyUrl(payload.url);
+          await copyToClipboard(payload.url, button);
           feedback(button.dataset.copiedLabel, 'is-confirmed');
         } catch {
           feedback(button.dataset.failedLabel, 'is-error');

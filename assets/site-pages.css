@@ -40,7 +40,7 @@ footer{border-top:1px solid var(--line);margin-top:2.5rem;padding:1.875rem 0;col
 @media(min-width:1000px) and (pointer:fine),(min-width:1000px) and (pointer:none){.mast-inner{min-height:3rem;padding-block:.4375rem}.mark{width:1.875rem;height:1.875rem}.archive-link{min-height:2.25rem;padding:.3125rem .7rem}.languages a{min-width:1.625rem;min-height:1.625rem;padding:.15rem .35rem}.text-scale-switch{min-width:2.25rem;min-height:2.25rem}.theme-switch{height:1.375rem}.topics a{min-height:1.75rem;padding:.125rem .625rem .3125rem}}
 @media print{
 :root,:root[data-theme=light]{--bg:#fff;--soft:#fff;--card:#fff;--card-hover:#fff;--line:#9ca3af;--text:#000;--muted:#374151;--accent:#066b66;--accent-soft:transparent;--mast-bg:#fff;--scheme:light;--body-copy:#374151;--amber:#374151;--amber-line:#9ca3af}
-.skip,.theme-switch,.topics,.languages,.utility-switches,.reader-nav,.reader-actions,.reader-share,.listen-row,.text-scale-switch,.brief-listen,.brief-share-button,.brief-date-control,.news-pager,.archive-controls,.related,.related-all,.footer-links,footer nav{display:none!important}
+.skip,.theme-switch,.topics,.languages,.utility-switches,.reader-nav,.reader-actions,.reader-share,[data-article-copy],.listen-row,.text-scale-switch,.brief-listen,.brief-share-button,.brief-date-control,.news-pager,.archive-controls,.related,.related-all,.footer-links,footer nav{display:none!important}
 body{background:#fff;color:#000}
 main a{color:inherit}
 .writer-content{box-shadow:none}
