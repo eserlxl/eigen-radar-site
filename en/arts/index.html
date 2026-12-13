@@ -1365,10 +1365,12 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     }
     section{padding-left:16px;padding-right:16px}
     .featured-grid{grid-template-columns:1fr}
-    /* Phones keep one column with the video card (when present) and selected card on top, rows sized by content. */
+    /* Phones (operator 2026-12-09, replacing the 2026-09-30 compact list): one column, the
+       video card (when present) on top, then every Brief card at full size like the lead
+       card, in edition order. The selected card keeps its place, so a tap never reorders the
+       list. Rows are sized by content. */
     .featured-grid.brief-mosaic{grid-auto-rows:auto}
     .featured-grid.brief-mosaic > .brief-video-card{order:-2;min-height:11.5rem}
-    .featured-grid.brief-mosaic > .brief-feature{order:-1}
     .featured-grid > .brief-feature h3{font-size:1.05rem;line-height:1.4}
     /* The lead summary is clamped like every rail card's: on a phone it ran to seven lines
        above cards showing two (operator, 2026-09-23). */
@@ -1391,25 +1393,6 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     .writers-grid,.writers-grid.brief-writers{grid-template-columns:minmax(0,1fr)}
     .card,.fcard,.wcard{min-width:0;padding:17px}
     .fcard.brief-card{padding:0}
-  }
-  /* Phones (operator 2026-09-30): the lead Brief stays a full card, and the rest become a
-     compact list -- square thumbnail, headline, stamp -- so seven Briefs scan in one
-     screen instead of seven full-height cards. */
-  @media(max-width:500px){
-    .featured-grid.brief-mosaic{gap:10px}
-    .featured-grid .brief-rail-card.fcard.brief-card{
-      display:grid;grid-template-columns:92px minmax(0,1fr);align-items:stretch}
-    .brief-rail-card :is(.brief-media,.brief-media-link){height:100%}
-    .brief-rail-card .brief-media picture{aspect-ratio:auto;height:100%;min-height:92px}
-    .brief-rail-card .brief-content{padding:10px 12px}
-    .brief-rail-card h3{font-size:.9rem;line-height:1.3;margin:2px 0 4px;display:-webkit-box;
-      -webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-    .brief-rail-card .summary{display:none}
-    /* The full mark covered most of the 92px thumbnail, so the compact card shows the short
-       label in the corner. The full text stays in the markup for screen readers; the empty
-       alt text keeps the visual label from being read a second time. */
-    .brief-rail-card .ai-image-mark{inset-inline-start:3px;bottom:3px;padding:0 3px;border-radius:3px;font-size:0}
-    .brief-rail-card .ai-image-mark::after{content:attr(data-short);content:attr(data-short) / "";font-size:9px;line-height:1.5}
   }
   /* A phone in landscape can be wider than the portrait breakpoint while still
      having very little vertical room. Keep its controls mobile-sized without
@@ -1843,7 +1826,6 @@ const UI = {
   tr: {
     htmlLang:"tr",
     aiImageMark:"YZ görseli",
-    aiImageMarkShort:"YZ",
     siteName:"Eigen Radar",
     nextTopic:"Sonraki konu",
     frontPageBadge:"Ana Sayfa",
@@ -1944,7 +1926,6 @@ const UI = {
   en: {
     htmlLang:"en",
     aiImageMark:"AI image",
-    aiImageMarkShort:"AI",
     siteName:"Eigen Radar",
     nextTopic:"Next topic",
     frontPageBadge:"Front Page",
@@ -2688,7 +2669,7 @@ function briefCard(brief, index, eager=true, pageIndex=0){
     ${mediaOpen}<picture>
       ${srcset ? `<source type="image/webp" srcset="${escapeHTML(srcset)}" sizes="${sizes}">` : ''}
       <img src="${escapeHTML(src)}"${srcset ? ` srcset="${escapeHTML(srcset)}" sizes="${sizes}"` : ''} width="${width}" height="${height}" loading="${loading}" decoding="async"${priority} alt="${escapeHTML(localized(image.alt) || localized(brief.title))}">
-    </picture>${mediaClose}<span class="ai-image-mark" data-short="${escapeHTML(u.aiImageMarkShort)}">${escapeHTML(u.aiImageMark)}</span>
+    </picture>${mediaClose}<span class="ai-image-mark">${escapeHTML(u.aiImageMark)}</span>
   </figure>` : '';
   el.className = 'fcard brief-card';
   el.dataset.briefId = briefId;
@@ -3411,7 +3392,10 @@ function renderBriefs(){
     let railIndex = 0;
     items.forEach((brief, itemIndex)=>{
       const isSelected = brief===selected;
-      const card = briefCard(brief, isSelected ? 0 : ++railIndex, key===selectedBriefDate, pageIndex);
+      // The desktop mosaic shows every card of the edition at once; a phone stacks them, so
+      // only the first one is eager and the rest load as the reader scrolls to them.
+      const eager = key===selectedBriefDate && (itemIndex===0 || !BRIEF_STACK_MEDIA.matches);
+      const card = briefCard(brief, isSelected ? 0 : ++railIndex, eager, pageIndex);
       if (isSelected){
         card.classList.add('brief-feature');
       } else {
