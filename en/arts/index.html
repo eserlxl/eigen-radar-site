@@ -331,6 +331,8 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     transform:translateY(-.04em);
   }
   .home-view-button:hover{color:var(--text)}
+  .writers-icon{display:none;width:18px;height:18px;flex:0 0 auto}
+  .news-icon,.markets-icon{display:none;width:18px;height:18px;flex:0 0 auto}
   .home-view{padding-top:10px}
   #briefsSection > .section-title .podcast-bar{margin-left:auto}
   #briefsSection > .section-title .podcast-bar:not([hidden])+.date-select{margin-left:0}
@@ -1383,6 +1385,12 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     #briefsSection .home-view-nav{flex:0 0 auto}
     /* One step below the desk labels, never under 11px (earlier operator floor). */
     .home-view-button{font-size:clamp(.6875rem,2.4vw,.7rem);padding-inline:1px}
+    .writers-nav-button{display:inline-flex;align-items:center;justify-content:center}
+    .writers-nav-button .writers-icon{display:block}
+    .writers-nav-button .writers-label{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0;
+    }
     #briefsSection > .section-title .date-select{
       flex:0 1 auto;max-width:185px;min-width:0;
       min-height:40px;margin-left:auto;padding:5px 4px;font-size:.72rem;
@@ -1493,12 +1501,6 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     .video-dialog-close{min-width:44px;min-height:44px;margin-left:auto}
   }
   @media(max-width:360px){
-    /* At 320px the nav and the date selector share one row with nothing to spare: the
-       search icon costs 22px and pushed the selector onto a second line. Its ::after inset
-       keeps the touch target 42px tall; it does not widen it, so only the box shrinks. */
-    #briefsSection .home-view-nav{gap:0}
-    .radar-search-toggle{width:14px;height:14px;margin:0}
-    .radar-search-toggle svg{width:13px;height:13px}
     .header-inner{padding-inline:8px;gap:4px}
     .logo{gap:6px;font-size:.95rem}
     .header-right{gap:3px}
@@ -1507,6 +1509,19 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     .lang-btn{min-width:25px;min-height:25px;padding:2px 3px;font-size:.7rem}
     .theme-switch{width:38px}
     :root[data-theme="light"] .theme-switch-thumb{transform:translateX(14px)}
+  }
+  /* With Analysis and both media controls showing, the full labels need 380px. */
+  @media(max-width:379px){
+    #briefsSection > .section-title{flex-wrap:nowrap;margin-inline:-8px}
+    #briefsSection > .section-title .date-select{font-size:.6875rem;padding-inline:1px}
+    #briefsSection .home-view-nav{gap:0;min-width:0}
+    .radar-search-toggle{width:14px;height:14px;margin:0}
+    .radar-search-toggle svg{width:13px;height:13px}
+    #newsViewButton{display:inline-flex;align-items:center}
+    .news-icon,.markets-icon{display:block}
+    .news-icon{transform:rotate(-10deg)}
+    .news-label,.markets-nav .topic-label{display:none}
+    #briefsNext{right:-16px}
   }
   .edition-refresh-bar{
     position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:90;
@@ -1594,7 +1609,7 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
       <span id="siteName">Eigen Radar</span>
       <span class="proto-badge" id="protoBadge">Arts</span>
     </a>
-    <nav class="topic-switch" id="topicSwitch" aria-label="Topic desks"><a class="topic-btn" data-topic="geopolitics" href="/en/geopolitics/" title="Geopolitics"><span class="topic-label">Geopolitics</span></a><a class="topic-btn" data-topic="economics-markets" href="/en/economics-markets/" title="Economics"><span class="topic-label">Economics</span></a><a class="markets-nav" href="/markets" title="Markets" aria-label="Markets"><span class="topic-label">Markets</span></a><a class="topic-btn" data-topic="ai" href="/en/ai/" title="AI"><span class="topic-label">AI</span></a><a class="topic-btn" data-topic="science" href="/en/science/" title="Science"><span class="topic-label">Science</span></a><a class="topic-btn" data-topic="sports" href="/en/sports/" title="Sports"><span class="topic-label">Sports</span></a><a class="topic-btn active" data-topic="arts" href="/en/arts/" aria-current="page" title="Arts"><span class="topic-label">Arts</span></a></nav>
+    <nav class="topic-switch" id="topicSwitch" aria-label="Topic desks"><a class="topic-btn" data-topic="geopolitics" href="/en/geopolitics/" title="Geopolitics"><span class="topic-label">Geopolitics</span></a><a class="topic-btn" data-topic="economics-markets" href="/en/economics-markets/" title="Economics"><span class="topic-label">Economics</span></a><a class="markets-nav" href="/markets" title="Markets" aria-label="Markets"><svg class="markets-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18" stroke="var(--amber)"/><path d="m6 15 5-5 4 3 6-7m-4 0h4v4" stroke="var(--accent)"/></svg><span class="topic-label">Markets</span></a><a class="topic-btn" data-topic="ai" href="/en/ai/" title="AI"><span class="topic-label">AI</span></a><a class="topic-btn" data-topic="science" href="/en/science/" title="Science"><span class="topic-label">Science</span></a><a class="topic-btn" data-topic="sports" href="/en/sports/" title="Sports"><span class="topic-label">Sports</span></a><a class="topic-btn active" data-topic="arts" href="/en/arts/" aria-current="page" title="Arts"><span class="topic-label">Arts</span></a></nav>
     <script id="staticDeskPick">(function(){var r="arts",f=false,k=['ai','geopolitics','economics-markets','science','sports','arts'],t=r;if(f){document.documentElement.classList.add('static-front','front-page');return}try{if(k.indexOf(t)<0)t=localStorage.getItem('topic')}catch(e){}if(k.indexOf(t)<0)t='geopolitics';document.documentElement.classList.add('static-topic-'+t);var n=document.getElementById('topicSwitch');if(n){var a=n.querySelector('.topic-btn.active'),b=n.querySelector('.topic-btn[data-topic="'+t+'"]');if(a&&b&&a!==b){a.classList.remove('active');a.removeAttribute('aria-current');b.classList.add('active');b.setAttribute('aria-current','page')}}})();</script>
     <div class="header-right">
       <a class="archive-link" id="archiveLink" href="/en/archive/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16v12H4z"/><path d="M3 4.5h18v3H3z"/><path d="M9 11.5h6"/></svg><span class="archive-label" id="archiveLabel">Archive</span></a>
@@ -1646,13 +1661,15 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
         data-home-view="briefs" aria-controls="briefsPanel" aria-pressed="true">Briefs</button>
       <span class="home-filter-anchor" id="homeFilterAnchor">
         <button class="home-view-button" id="newsViewButton" type="button"
-          data-home-view="news" aria-controls="newsSection filters" aria-expanded="false" aria-pressed="false">News</button>
+          data-home-view="news" aria-controls="newsSection filters" aria-expanded="false" aria-pressed="false"
+          aria-label="News" title="News"><svg class="news-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2" fill="var(--accent)"/><path d="M6 7h12M12 11h6m-6 3h6M6 17h12" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="10" width="4" height="5" rx=".5" fill="var(--amber)"/></svg><span class="news-label">News</span></button>
         <div class="filters home-filter-popover" id="filters" role="group" aria-label="News filters" hidden></div>
       </span>
       <button class="home-view-button" id="videosViewButton" type="button"
         data-home-view="videos" aria-controls="videosSection" aria-pressed="false" hidden>Videos</button>
-      <button class="home-view-button" id="writersViewButton" type="button"
-        data-home-view="writers" aria-controls="columnsSection" aria-pressed="false">Columnists</button>
+      <button class="home-view-button writers-nav-button" id="writersViewButton" type="button"
+        data-home-view="writers" aria-controls="columnsSection" aria-pressed="false"
+        aria-label="Columnists" title="Columnists"><svg class="writers-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="var(--accent)" d="M12 1.5C14.5 5.5 18 8.5 19.5 11.5L16.5 17H7.5L4.5 11.5C6 8.5 9.5 5.5 12 1.5Z"/><path d="M12 1.8V11" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="11.2" r="2.1" fill="var(--bg)"/><rect x="6.5" y="18.5" width="11" height="3.2" rx="1.2" fill="var(--amber)"/></svg><span class="writers-label">Columnists</span></button>
       <button type="button" class="radar-search-toggle" id="radarSearchToggle"
         aria-controls="radarSearch" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1839,6 +1856,7 @@ const UI = {
     homeViewNav:"İçerik görünümleri",
     filtersLabel:"Haber filtreleri",
     newsView:"Haberler",
+    analysisView:"Analiz",
     videosView:"Videolar",
     writersView:"Yazarlar",
     writersTitle:"Köşe Yazıları",
@@ -1939,6 +1957,7 @@ const UI = {
     homeViewNav:"Content views",
     filtersLabel:"News filters",
     newsView:"News",
+    analysisView:"Analysis",
     videosView:"Videos",
     writersView:"Columnists",
     writersTitle:"Columns",
@@ -2531,9 +2550,14 @@ function renderChrome(){
     if ($('radarSearchToggleLabel')) $('radarSearchToggleLabel').textContent = u.searchToggle;
   }
   $('briefsViewButton').textContent = u.featTitle;
+  const analysisLink = document.querySelector('#homeViewNav a[href$="/analysis/"]');
+  if (analysisLink){
+    analysisLink.href = `/${LANG}/analysis/`;
+    analysisLink.textContent = u.analysisView;
+  }
   $('homeViewNav').setAttribute('aria-label', u.homeViewNav);
   $('filters').setAttribute('aria-label', u.filtersLabel);
-  $('newsViewButton').textContent = u.newsView;
+  $('newsViewButton').title = u.newsView;
   const videosBtn = $('videosViewButton');
   if (videosBtn) videosBtn.textContent = u.videosView;
   const videoTrig = $('videoTrigger');
@@ -2547,7 +2571,7 @@ function renderChrome(){
     videoClose.setAttribute('aria-label', u.writerClose);
   }
   if (videoDlg && videoDlg.open && typeof injectVideoBulletin === 'function') injectVideoBulletin();
-  $('writersViewButton').textContent = u.writersView;
+  $('writersViewButton').title = u.writersView;
   $('newsTitle').textContent = u.newsTitle;
   if ($('videosRail')) $('videosRail').setAttribute('aria-label', u.videosList);
   $('writersTitle').textContent = u.writersTitle;
@@ -6031,7 +6055,14 @@ function searchHitCounts(){
 function paintHomeViewLabel(id, label, count){
   const el = $(id);
   if (!el || el.hidden) return;
-  el.textContent = label;
+  const textSlot = el.querySelector('.writers-label,.news-label');
+  if (textSlot){
+    textSlot.textContent = label;
+    while (textSlot.nextSibling) textSlot.nextSibling.remove();
+    el.setAttribute('aria-label', count == null ? label : `${label} ${count}`);
+  } else {
+    el.textContent = label;
+  }
   if (count == null) return;
   const n = document.createElement('span');
   n.className = 'search-hit-count';
@@ -6501,7 +6532,7 @@ function renderTopics(){
       m.href = '/markets';
       m.title = marketsLabel;
       m.setAttribute('aria-label', marketsLabel);
-      m.innerHTML = `<span class="topic-label">${escapeHTML(marketsLabel)}</span>`;
+      m.innerHTML = "\u003csvg class=\"markets-icon\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M3 4v16h18\" stroke=\"var(--amber)\"/\u003e\u003cpath d=\"m6 15 5-5 4 3 6-7m-4 0h4v4\" stroke=\"var(--accent)\"/\u003e\u003c/svg\u003e" + `<span class="topic-label">${escapeHTML(marketsLabel)}</span>`;
       el.appendChild(m);
     }
   });
