@@ -1084,6 +1084,26 @@ function topicIds(site) {
   return CANONICAL_TOPIC_IDS.filter((topic) => site?.desks?.[topic]);
 }
 
+// The desks a page's top bar lists: those active in the page's edition ("date|n", else the
+// site's current navEdition), plus the open desk. topicIds keeps every desk for routes and the archive.
+export function navTopicIds(site, activeTopic = null, edition = null) {
+  const key = typeof edition === "string" && edition.includes("|") ? edition : site?.navEdition;
+  const ranges = site?.deskRanges;
+  if (typeof key !== "string" || !key.includes("|") || !ranges) {
+    return topicIds(site);
+  }
+  const [date, n] = key.split("|");
+  const cmp = (bound) => {
+    const [boundDate, boundN] = bound.split("|");
+    return date.localeCompare(boundDate) || Number(n) - Number(boundN);
+  };
+  const active = (topic) => {
+    const range = ranges[topic];
+    return !range || ((!range.since || cmp(range.since) >= 0) && (!range.until || cmp(range.until) <= 0));
+  };
+  return topicIds(site).filter((topic) => topic === activeTopic || active(topic));
+}
+
 function writerById(site) {
   const map = new Map();
   for (const writer of site?.writers || []) {
@@ -1544,6 +1564,7 @@ export function shell({
   graph,
   site,
   activeTopic = null,
+  edition = null,
   robots = "index,follow,max-image-preview:large",
   extraStyle = "",
   extraScript = "",
@@ -1582,7 +1603,7 @@ export function shell({
         ? "Haber"
         : "News";
   const navParts = [];
-  for (const topic of topicIds(site)) {
+  for (const topic of navTopicIds(site, activeTopic, edition)) {
     if (!TOPIC_COPY[topic]) {
       continue;
     }
@@ -1817,6 +1838,7 @@ export function renderArticlePage(payload, site, lang, opts = {}) {
     graph,
     site,
     activeTopic: topic,
+    edition: `${payload.date}|${payload.n ?? 1}`,
     extraStyle: WRITER_DETAIL_STYLE,
     extraScript: `<script src="${ARTICLE_TOOLS_URL}" defer></script>`,
     extraHead: writerFeedLink,
@@ -2070,6 +2092,7 @@ export function renderBriefPage(payload, site, lang, opts = {}) {
     graph,
     site,
     activeTopic: topic,
+    edition: `${payload.date}|${payload.n ?? 1}`,
     extraStyle: BRIEF_DETAIL_STYLE,
     extraScript: `${BRIEF_IMAGE_TOGGLE_SCRIPT}\n${BRIEF_TOOLS_SCRIPT}`,
     socialImage,

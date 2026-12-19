@@ -334,8 +334,6 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
       <a class="markets-nav active" id="navMarkets" href="/markets" aria-current="page"><span class="topic-label">Piyasalar</span></a>
       <a class="topic-btn" href="/tr/ai/" id="navAi" data-topic="ai"><span class="topic-label">Yapay Zekâ</span></a>
       <a class="topic-btn" href="/tr/science/" id="navSci" data-topic="science"><span class="topic-label">Bilim</span></a>
-      <a class="topic-btn" href="/tr/sports/" id="navSpo" data-topic="sports"><span class="topic-label">Spor</span></a>
-      <a class="topic-btn" href="/tr/arts/" id="navArt" data-topic="arts"><span class="topic-label">Sanat</span></a>
     </nav>
     <div class="header-right">
       <nav class="header-links" id="headerLinks" aria-label="Site">
@@ -765,8 +763,6 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
       geopolitics: { tr: 'Jeopolitik', en: 'Geopolitics' },
       eco: { tr: 'Ekonomi', en: 'Economics' },
       sci: { tr: 'Bilim', en: 'Science' },
-      spo: { tr: 'Spor', en: 'Sports' },
-      art: { tr: 'Sanat', en: 'Arts' },
       markets: { tr: 'Piyasalar', en: 'Markets' }
     };
     $('homeLink').href = `/${lang}/ai/`;
@@ -782,10 +778,6 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
       $('navEco').querySelector('.topic-label').textContent = deskLabels.eco[lang];
       $('navSci').href = `/${lang}/science/`;
       $('navSci').querySelector('.topic-label').textContent = deskLabels.sci[lang];
-      $('navSpo').href = `/${lang}/sports/`;
-      $('navSpo').querySelector('.topic-label').textContent = deskLabels.spo[lang];
-      $('navArt').href = `/${lang}/arts/`;
-      $('navArt').querySelector('.topic-label').textContent = deskLabels.art[lang];
       $('navMarkets').href = `/markets`;
       $('navMarkets').querySelector('.topic-label').textContent = deskLabels.markets[lang];
     }
