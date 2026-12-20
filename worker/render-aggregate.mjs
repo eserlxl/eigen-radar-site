@@ -22,6 +22,7 @@ import {
   formatMonth,
   baseGraph,
   shell,
+  navTopicIds,
 } from "./render.mjs";
 
 export const ARCHIVE_PAGE_SIZE = 10;
@@ -1101,7 +1102,8 @@ export function renderVideosPage(videosPayload, site, lang, opts = {}) {
 
   const itemList = [];
   const rawVideos = Array.isArray(videosPayload?.videos) ? videosPayload.videos : [];
-  for (const topic of topicIds(site)) {
+  // The desks the bar lists (site.navEdition): the current page carries no retired desk's group.
+  for (const topic of navTopicIds(site)) {
     const deskVideos = videosForDesk(rawVideos, lang, topic);
     if (!deskVideos.length) {
       continue;

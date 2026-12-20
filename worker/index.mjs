@@ -17,6 +17,7 @@ import {
   renderWriterPage,
 } from "./render-aggregate.mjs";
 
+const INDEXNOW_KEY = "d11a80d5048331afed836342b6a31e2c";
 const R2_PREFIX = "content/v1/";
 const LANGS = new Set(["tr", "en"]);
 const DESKS = new Set(DESK_IDS);
@@ -37,6 +38,7 @@ const HTML_CACHE_CONTROL = "public, max-age=0, must-revalidate";
 // Internal only: carries the content object's write time from the renderer to the cache
 // decision, and never reaches a reader.
 const CONTENT_WRITTEN_HEADER = "x-eigen-content-written";
+let lastSiteEtag;
 
 const FALLBACK_404 = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page not found — Eigen Radar</title></head><body><h1>Page not found</h1></body></html>`;
 
@@ -374,8 +376,12 @@ function routeEdgeTtl(route, status, uploadedMs = null) {
   return 300;
 }
 
-function cacheKeyFor(request) {
-  return new Request(request.url, { method: "GET" });
+function cacheKeyFor(request, siteEtag) {
+  const url = new URL(request.url);
+  if (siteEtag) {
+    url.searchParams.set("__eigen_detail", JSON.stringify([RENDERER_VERSION, siteEtag]));
+  }
+  return new Request(url, { method: "GET" });
 }
 
 function ifNoneMatch(request, response) {
@@ -575,6 +581,12 @@ export async function handleRequest(request, env) {
     });
   }
 
+  if (request.method === "GET" && requestUrl.pathname === `/${INDEXNOW_KEY}.txt`) {
+    return new Response(INDEXNOW_KEY, {
+      headers: workerHeaders({ "content-type": "text/plain; charset=utf-8" }),
+    });
+  }
+
   const previewPrefix = "/__worker/preview";
   const preview = request.method === "GET" && (
     requestUrl.pathname === previewPrefix ||
@@ -585,12 +597,23 @@ export async function handleRequest(request, env) {
     url.pathname = requestUrl.pathname.slice(previewPrefix.length) || "/";
   }
   const route = parseRoute(url.pathname);
-  const cache = !preview && request.method === "GET"
-    ? globalThis.caches?.default
-    : null;
-  const cacheKey = cache ? cacheKeyFor(request) : null;
+  const detail = route?.kind === "article" || route?.kind === "brief";
+  const cache = !preview && request.method === "GET" ? globalThis.caches?.default : null;
+  let siteEtag;
+  if (cache && detail) {
+    try {
+      const site = await env.CONTENT.head(`${R2_PREFIX}site.json`);
+      if (site?.httpEtag) {
+        siteEtag = lastSiteEtag = site.httpEtag;
+      }
+    } catch {
+      // The last known ETag can still locate a cached response.
+    }
+  }
+  const lookupEtag = detail ? siteEtag || lastSiteEtag : undefined;
+  const cacheKey = cache && (!detail || lookupEtag) ? cacheKeyFor(request, lookupEtag) : null;
 
-  if (cache) {
+  if (cacheKey) {
     try {
       const cached = await cache.match(cacheKey);
       if (cached) {
@@ -617,7 +640,8 @@ export async function handleRequest(request, env) {
     "cache-control",
     `${HTML_CACHE_CONTROL}, s-maxage=${ttl}`,
   );
-  if (cache) {
+  // A fallback key may refer to a different site snapshot than the one just rendered.
+  if (cacheKey && (!detail || siteEtag)) {
     try {
       await cache.put(cacheKey, response.clone());
     } catch {

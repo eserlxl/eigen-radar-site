@@ -1,4 +1,4 @@
-const CACHE = 'eigen-radar-shell-v26';
+const CACHE = 'eigen-radar-shell-v27';
 const ARTICLE_TOOLS_URL = "/assets/article-tools.js?v=5171b988fa34";
 const SHELL = [
   '/index.html',
