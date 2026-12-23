@@ -2146,7 +2146,7 @@ document.addEventListener('error', event=>{
   }
 }, true);
 
-const ROUTE_DATA_URL = "/assets/data/app-c9fdb777.json";
+const ROUTE_DATA_URL = "/assets/data/app-015af74c.json";
 const FILE_ASSET_PREFIX = "../../";
 const PAGE_EDITION = {"date": "2026-12-23", "n": 3};
 let ownEdition = PAGE_EDITION && typeof PAGE_EDITION.date === 'string' && Number.isInteger(PAGE_EDITION.n)
@@ -6804,10 +6804,11 @@ const RADAR_COMPANY_ALIASES = {
   xai: ['grok']
 };
 const RADAR_COUNTRY_ALIASES = {
-  GB: ['uk', 'britain', 'ingiltere', 'great britain'],
+  GB: ['uk', 'britain', 'birleşik krallık', 'great britain'],
   KR: ['south korea', 'güney kore'],
   KP: ['north korea', 'kuzey kore'],
-  US: ['usa', 'united states of america']
+  // New Jersey, so that the state is not read as Jersey (JE).
+  US: ['usa', 'united states of america', 'new jersey']
 };
 const RADAR_MARKETS = [
   {slug:'bz', src:'/assets/markets/bz.svg', tr:'Brent', en:'Brent', keys:['brent petrol', 'brent crude', 'brent']},
@@ -6960,7 +6961,8 @@ function radarCompanyRecord(slug){
 function radarCountryRecord(iso2){
   const country = COUNTRIES[iso2];
   if (!country) return null;
-  const flag = safeFlagAsset(iso2);
+  // flag:false in data/countries.json: a place with no agreed flag shows its name alone.
+  const flag = country.flag===false ? '' : safeFlagAsset(iso2);
   const name = localized(country);
   if (!name && !flag) return null;
   return {name: name||'', src: flag, markClass: 'radar-flag', width: 20, height: 15,
