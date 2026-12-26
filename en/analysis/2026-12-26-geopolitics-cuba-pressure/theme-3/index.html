@@ -136,13 +136,29 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
 @media(max-width:480px){.reference-list>li{grid-template-columns:1.6rem minmax(0,1fr);grid-template-areas:"n main" ". kind" ". back" ". prim"}
 .reference-list>li>.reference-kind,.reference-list>li>.reference-backlinks{justify-self:start}}
 
-.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin:1.25rem 0}
-.analysis-grid .brief-card{min-width:0}
-.analysis-grid .brief-content{position:static}
-.analysis-grid h2,.analysis-grid h3{margin:0 0 .45rem}
-.analysis-grid .summary{margin:0}
-.analysis-grid .meta{margin:0 0 .45rem}
-.analysis-prose{max-width:44rem;margin-inline:auto}
+/* The Gündem mosaic of the home page (template.html .featured-grid.brief-mosaic), without its script. */
+.analysis-grid{display:grid;max-width:67.5rem;margin:1.25rem auto;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.analysis-grid .brief-content{padding:18px 22px 22px}
+.analysis-grid h3{margin:10px 0 8px}
+.analysis-grid .meta{margin:0;font-size:.75rem}
+.analysis-grid .brief-card:not(.lead) .summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(min-width:641px){
+.analysis-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(15rem,auto);align-items:stretch}
+.analysis-grid.cards-2,.analysis-grid.cards-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.analysis-grid .brief-card{display:flex;flex-direction:column;min-height:0}
+.analysis-grid .brief-card.lead{grid-column:span 2;grid-row:span 2;padding:2rem}
+.analysis-grid .brief-card.lead h3{font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.25}
+.analysis-grid .brief-card.lead .brief-content{padding:clamp(22px,3vw,32px)}
+.analysis-grid.cards-2 .brief-card:not(.lead){grid-row:span 2}
+.analysis-grid.cards-4 .brief-card:last-child{grid-column:span 2}
+.analysis-grid .brief-card:not(.lead) .brief-media{flex:1 1 0;min-height:7rem;overflow:hidden;display:flex;flex-direction:column}
+.analysis-grid .brief-card:not(.lead) .brief-media picture{aspect-ratio:auto;flex:1 1 0;min-height:0}
+.analysis-grid .brief-card:not(.lead) .brief-content{flex:0 0 auto;padding:12px 14px 14px}
+.analysis-grid .brief-card:not(.lead) h3{font-size:.92rem;line-height:1.3;margin:4px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.analysis-grid .brief-card:not(.lead) .summary{display:none}
+}
+.analysis-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.analysis-prose,.page-detail>.breadcrumbs{max-width:44rem;margin-inline:auto}
 .analysis-prose .article-body{max-width:none}
 .analysis-prose .brief-media{margin:1.1rem 0;border-radius:var(--radius);overflow:hidden}
 .analysis-prose .references li,.analysis-prose .analysis-related li{overflow-wrap:anywhere}
