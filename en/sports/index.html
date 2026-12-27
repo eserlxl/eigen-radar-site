@@ -470,7 +470,6 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   .section-title .hint{font-size:.78rem;color:var(--muted)}
 
   /* ---------- featured ---------- */
-  /* mosaic:start */ /* site_pages._mosaic_style copies the marked blocks to the Analiz article page. */
   .featured-grid{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(16rem,1fr);
     gap:16px;align-items:start}
   /* Operator 2026-10-01: one grid per edition. syncBriefRailHeights places each card --
@@ -517,7 +516,6 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     .brief-mosaic:is([data-cards="2"],[data-cards="6"]) > :last-child{grid-column:auto}
     .brief-mosaic[data-cards="2"] > :last-child{grid-row:span 2}
   }
-  /* mosaic:end */
   .featured-grid.brief-mosaic > .brief-card.brief-video-card,
   .fcard.brief-card.brief-video-card{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -619,14 +617,12 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   .fcard:hover{transform:translateY(-3px);border-color:var(--accent)}
   .fcard h3{font-size:1.05rem;line-height:1.4;letter-spacing:-.01em;margin:10px 0 8px}
   .fcard .summary{color:var(--muted);font-size:.88rem}
-  /* mosaic:start */
   .featured-grid > .brief-feature{grid-row:auto;align-self:start;padding:clamp(24px,4vw,36px)}
   /* A long headline is what pushes the feature past the rail column, so the big card's
      title runs one step smaller than the rail cards' visual weight would suggest. */
   .featured-grid > .brief-feature h3{font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.25}
   .fcard.brief-card{padding:0}
   .featured-grid > .brief-feature{padding:0}
-  /* mosaic:end */
   .brief-media{margin:0;background:var(--media-bg)}
   .brief-media picture{display:block;aspect-ratio:16/9;overflow:hidden}
   @media(min-width:641px){.brief-rail-card .brief-media picture{aspect-ratio:5/2}}
@@ -641,14 +637,10 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   .brief-media-link{display:block}
   .brief-media-link:focus-visible{outline:3px solid var(--focus);outline-offset:-5px}
   .brief-content{position:relative;padding:18px 22px 22px}
-  /* mosaic:start */
   .featured-grid > .brief-feature .brief-content{padding:clamp(22px,3vw,32px)}
-  /* mosaic:end */
   .brief-preview{display:none}
-  /* mosaic:start */
   .brief-rail-card .summary{display:-webkit-box;
     -webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  /* mosaic:end */
   .brief-detail-link{color:inherit;text-decoration:none}
   .brief-detail-link::after{content:"";position:absolute;inset:0}
   .brief-detail-link:focus-visible::after{outline:3px solid var(--focus);outline-offset:-5px;border-radius:var(--radius)}
@@ -724,30 +716,32 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     .featured-grid > .brief-feature.is-brief-revealed.is-brief-reading .brief-stamp-row .radar-stamp{
       display:block;margin-top:0
     }
-    .brief-reading-controls{display:none;align-items:center;gap:.35rem}
     .featured-grid > .brief-feature.is-brief-revealed.is-brief-reading .brief-reading-controls{
       display:inline-flex
     }
-    .brief-reading-control-btn{
-      display:inline-flex;align-items:center;justify-content:center;
-      width:1.5rem;height:1.5rem;min-width:1.5rem;min-height:1.5rem;padding:0;
-      border:1px solid var(--line);border-radius:50%;background:var(--soft);
-      color:var(--muted);font-size:.72rem;font-weight:800;line-height:1;cursor:pointer
-    }
-    .brief-reading-control-btn:hover{color:var(--text);background:var(--accent-soft);
-      box-shadow:inset 0 0 0 1px var(--accent)}
-    .brief-reading-control-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-    .brief-reading-control-btn.brief-listen.is-speaking{background:var(--accent);color:var(--card)}
-    .brief-reading-control-btn.brief-share{width:auto;border-radius:999px;padding:0 .45rem}
-    .brief-reading-control-btn.is-active{border-color:var(--accent);color:var(--accent)}
-    .brief-reading-control-btn.brief-copy:disabled{opacity:.55;cursor:default}
-    .brief-reading-control-btn.brief-copy.is-error{
-      width:auto;border-radius:999px;padding:0 .45rem;border-color:var(--amber);color:var(--amber)
-    }
-    .brief-reading-rate{width:4.2rem;accent-color:var(--accent);cursor:pointer}
-    .brief-reading-rate-value{
-      font-size:.68rem;color:var(--muted);min-width:1.9rem;font-variant-numeric:tabular-nums
-    }
+    #analysisArticle .brief-reading-controls{flex-wrap:wrap}
+    .brief-preview-cited{white-space:nowrap}
+  }
+  .brief-reading-controls{display:none;align-items:center;gap:.35rem}
+  .brief-reading-control-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:1.5rem;height:1.5rem;min-width:1.5rem;min-height:1.5rem;padding:0;
+    border:1px solid var(--line);border-radius:50%;background:var(--soft);
+    color:var(--muted);font-size:.72rem;font-weight:800;line-height:1;cursor:pointer
+  }
+  .brief-reading-control-btn:hover{color:var(--text);background:var(--accent-soft);
+    box-shadow:inset 0 0 0 1px var(--accent)}
+  .brief-reading-control-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .brief-reading-control-btn.brief-listen.is-speaking{background:var(--accent);color:var(--card)}
+  .brief-reading-control-btn.brief-share{width:auto;border-radius:999px;padding:0 .45rem}
+  .brief-reading-control-btn.is-active{border-color:var(--accent);color:var(--accent)}
+  .brief-reading-control-btn:disabled{opacity:.55;cursor:default}
+  .brief-reading-control-btn.brief-copy.is-error{
+    width:auto;border-radius:999px;padding:0 .45rem;border-color:var(--amber);color:var(--amber)
+  }
+  .brief-reading-rate{width:4.2rem;accent-color:var(--accent);cursor:pointer}
+  .brief-reading-rate-value{
+    font-size:.68rem;color:var(--muted);min-width:1.9rem;font-variant-numeric:tabular-nums
   }
   #brief-print-region{display:none}
   @media print{
@@ -814,6 +808,29 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   /* The newest page comes first in the page and stands rightmost, where Gündem has it. */
   .analysis-track{direction:rtl}
   .analysis-track > .brief-page{direction:ltr}
+  .analysis-article > h2{margin:0 0 .9rem;font-size:1.35rem;line-height:1.3;scroll-margin-top:5.5rem}
+  .analysis-article > h2:focus{outline:none}
+  .analysis-article > h2 a{color:inherit;text-decoration:none}
+  .analysis-article > h2 a:hover{color:var(--accent)}
+  .analysis-tools{margin:1rem 0 0;padding:0}
+  .analysis-tools h3,.analysis-tools .summary{display:none}
+  .analysis-tools .brief-stamp-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+  .analysis-tools .brief-reading-controls{display:flex;flex-wrap:wrap}
+  .analysis-tools .brief-reading-control-btn{width:2rem;height:2rem;font-size:.85rem}
+  .analysis-tools .brief-reading-control-btn.brief-share{width:auto;padding:0 .8rem}
+  .analysis-full{color:var(--accent);font-weight:700;text-decoration:none}
+  .analysis-full:hover{text-decoration:underline}
+  @media(max-width:640px){
+    .analysis-tools .brief-reading-control-btn{width:2.75rem;height:2.75rem}
+    .analysis-full{display:inline-flex;align-items:center;min-height:2.75rem}
+    .analysis-tools .brief-stamp-row{gap:.5rem}
+    .analysis-tools .brief-reading-controls{display:contents}
+  }
+  .analysis-article-text{max-width:72ch;margin:1.1rem 0 0;line-height:1.65}
+  .analysis-article-text h3{margin:1.4rem 0 .5rem;font-size:1.1rem}
+  .analysis-article-text p{margin:0 0 .9rem}
+  .analysis-article-text a{color:var(--accent);text-decoration:none}
+  .analysis-article-text a:hover{text-decoration:underline}
   #analysisViewLink{display:inline-flex;align-items:center;text-decoration:none}
   #analysisViewLink[hidden]{display:none}
 
@@ -2368,7 +2385,7 @@ function homeDeskIds(){
 function frontHomeRoute(lang){ return lang==='en' ? '/en/' : '/'; }
 function pageDocumentTitle(){
   const u = UI[LANG];
-  if (activeHomeView === 'analysis' && !analysisScope()) return `${u.analysisView} — Eigen Radar`;
+  if (activeHomeView === 'analysis' && (analysisKey || !analysisScope())) return `${analysisName()} — Eigen Radar`;
   return frontPageMode ? u.frontPageTitle : topicMeta(TOPIC).pageMeta[LANG].page;
 }
 function topicMeta(id){ return TOPICS.find(t=>t.id===id) || TOPICS[0]; }
@@ -2478,7 +2495,7 @@ function badgeOf(w){
 }
 function topicRoute(topic, lang){ return `/${lang}/${knownTopic(topic) || 'ai'}/`; }
 function homeLanguageRoute(lang){
-  if (activeHomeView === 'analysis' && !analysisScope()) return `/${lang}/analysis/`;
+  if (activeHomeView === 'analysis' && (analysisKey || !analysisScope())) return analysisRoute(lang, analysisKey);
   // Prefer the active desk so a language switch never dumps the reader on the other
   // language's bare home. Route-pinned shells already inject sibling-topic hrefs at
   // build time; this also covers SPA desk switches on language roots. The front page has
@@ -2490,7 +2507,7 @@ function homeLanguageRoute(lang){
 }
 function homeShareHash(){
   const bits = [];
-  if (activeHomeView !== 'briefs' && !(activeHomeView === 'analysis' && !analysisScope())) bits.push(`view=${activeHomeView}`);
+  if (activeHomeView !== 'briefs' && !(activeHomeView === 'analysis' && (analysisKey || !analysisScope()))) bits.push(`view=${activeHomeView}`);
   const q = searchQuery.trim();
   if (q) bits.push(`q=${encodeURIComponent(q)}`);
   return bits.length ? '#' + bits.join('&') : '';
@@ -2620,7 +2637,7 @@ function paintHomeLink(){
 function paintPageName(){
   const u = UI[LANG];
   document.title = pageDocumentTitle();
-  $('pageTitle').textContent = activeHomeView === 'analysis' && !analysisScope() ? u.analysisView
+  $('pageTitle').textContent = activeHomeView === 'analysis' && (analysisKey || !analysisScope()) ? analysisName()
     : frontPageMode ? u.frontPageHeading : topicMeta(TOPIC).pageMeta[LANG].title;
   $('btnTr').href = currentArticle ? articleRoute(currentArticle, 'tr')
     : homeLanguageRoute('tr') + homeShareHash();
@@ -3679,6 +3696,8 @@ const briefFullTextCache = new Map();
 let briefReadingState = null;
 let briefReadingTextSizeStep = 0;
 const BRIEF_READING_TEXT_SIZES = ['.88rem', '.98rem', '1.08rem'];
+const ANALYSIS_TEXT_SIZES = ['1rem', '1.12rem', '1.25rem'];
+let briefSpeech = null;  // what is being read aloud, and for which reader: a card or a whole article
 
 function briefKeyOf(brief){
   const id = typeof brief?.id==='string' ? brief.id : '';
@@ -3744,15 +3763,45 @@ function parseBriefPageSections(html, href){
       const parts = parseBriefParagraph(node);
       if (parts.length) paragraphs.push(parts);
     });
-    if (heading || paragraphs.length) sections.push({heading, paragraphs});
+    if (heading || paragraphs.length) sections.push({id:section.id, heading, paragraphs});
   });
+  // An article's list keeps its own numbers; a source there is a line of text with links.
   const references = parseBriefPageReferences(doc);
+  doc.querySelectorAll('.references li[value]').forEach(li=>{
+    references.push({number:li.value, parts:[...li.childNodes].map(node=>{
+      const link = node.nodeName === 'A' ? node.getAttribute('href') || '' : '';
+      return {text:node.textContent, href:/^(?:https:\/\/|\/(?!\/))/.test(link) ? link : ''};
+    })});
+  });
   return {sections, references, href};
+}
+function isAnalysisSection(card){ return Boolean(card.closest('#analysisArticle')); }
+/* The page behind a card, and the text the card shows of it: a Brief's whole page, or for a card
+   of an article its own section with the sources that section cites. */
+function readingPageOf(card){
+  if (isAnalysisSection(card)) return card.querySelector('.brief-detail-link').getAttribute('href');
+  const brief = findBriefByKey(card.dataset.briefKey)
+    || findBriefById(card.dataset.briefId);
+  return brief ? briefPath(brief) : '';
+}
+function fetchReadingText(card){
+  const href = readingPageOf(card);
+  if (!isAnalysisSection(card)) return fetchPageText(href);
+  const [page, id] = href.split('#');
+  return fetchPageText(page).then(data=>{
+    const section = data.sections?.find(item=>item.id === id);
+    if (!section) return null;
+    const cited = new Set(section.paragraphs.flat().flatMap(part=>part.nums || []));
+    return {sections:[{paragraphs:section.paragraphs}], href,
+      references:data.references.filter(ref=>cited.has(String(ref.number)))};
+  });
 }
 function fetchBriefFullText(brief){
   const id = typeof brief?.id==='string' ? brief.id : '';
   if (!id) return Promise.resolve(null);
-  const href = briefPath(brief);
+  return fetchPageText(briefPath(brief));
+}
+function fetchPageText(href){
   if (!href) return Promise.resolve(null);
   // Key the cache on what is actually fetched. briefPath carries the language, so keying
   // on the id alone served the Turkish body after a switch to English: the card's own
@@ -3773,11 +3822,15 @@ function fetchBriefFullText(brief){
   return pending;
 }
 function appendBriefParagraphContent(p, parts, refElements){
-  parts.forEach(part=>{
+  let mark = '';
+  parts.forEach((part, index)=>{
     if (part.type==='text'){
-      p.appendChild(document.createTextNode(part.text));
+      p.appendChild(document.createTextNode(part.text.slice(mark.length)));
+      mark = '';
       return;
     }
+    const after = parts[index + 1];
+    mark = after?.type==='text' ? after.text.match(/^[.,;:!?)\]…’”»]*/)[0] : '';
     const citation = document.createElement('span');
     citation.className = 'brief-preview-citation';
     if (!part.nums.length) citation.textContent = part.text;
@@ -3802,7 +3855,12 @@ function appendBriefParagraphContent(p, parts, refElements){
       });
       citation.appendChild(mark);
     });
-    p.appendChild(citation);
+    if (!mark){ p.appendChild(citation); return; }
+    // The mark after a citation never starts a line of its own.
+    const cited = document.createElement('span');
+    cited.className = 'brief-preview-cited';
+    cited.append(citation, mark);
+    p.appendChild(cited);
   });
 }
 function buildBriefPreviewSections(sections, refElements){
@@ -3844,6 +3902,15 @@ function buildBriefPreviewReferences(references, refElements){
     const li = document.createElement('li');
     li.className = 'brief-preview-ref';
     li.appendChild(document.createTextNode(`[${ref.number}] `));
+    (ref.parts || []).forEach(part=>{
+      if (!part.href){ li.append(part.text); return; }
+      const a = document.createElement('a');
+      a.href = part.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = part.text;
+      li.appendChild(a);
+    });
     const linkText = (ref.publisher || '') + (ref.publisher && ref.title ? ' — ' : '') + (ref.title || '');
     if (ref.href && linkText){
       const a = document.createElement('a');
@@ -3886,7 +3953,7 @@ function pickBriefReaderVoice(lang){
 }
 function briefReadingTextParts(card){
   return [...card.querySelectorAll(
-    '.brief-content h3,.brief-content .summary,.brief-preview-section h4,.brief-preview-section p'
+    '.brief-content h3,.brief-content .summary:not([hidden]),.brief-preview-section h4,.brief-preview-section p'
   )].map(node=>{
     const copy = node.cloneNode(true);
     copy.querySelectorAll('.citation,.brief-preview-citation').forEach(marker=>marker.remove());
@@ -3917,6 +3984,7 @@ function stopBriefReadingSpeech(state){
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const btn = state?.listenBtn;
   if (!btn) return;
+  if (briefSpeech?.state === state) briefSpeech = null;
   btn.classList.remove('is-speaking');
   btn.setAttribute('aria-label', u.briefListen);
   btn.textContent = '🔊';
@@ -3972,11 +4040,18 @@ function installBriefReadingControls(card, state){
     textBtn.textContent = 'A';
     textBtn.setAttribute('aria-label', u.briefTextSize);
     const syncTextBtn = ()=>{
-      textBtn.style.fontSize = ['.72rem', '.82rem', '.92rem'][briefReadingTextSizeStep];
-      textBtn.classList.toggle('is-active', briefReadingTextSizeStep > 0);
+      const step = state.text ? state.step : briefReadingTextSizeStep;
+      textBtn.style.fontSize = ['.72rem', '.82rem', '.92rem'][step];
+      textBtn.classList.toggle('is-active', step > 0);
     };
     syncTextBtn();
     textBtn.addEventListener('click', ()=>{
+      if (state.text){
+        state.step = (state.step + 1) % ANALYSIS_TEXT_SIZES.length;
+        state.text.style.fontSize = ANALYSIS_TEXT_SIZES[state.step];
+        syncTextBtn();
+        return;
+      }
       const preview = card.querySelector('.brief-preview');
       if (!preview) return;
       briefReadingTextSizeStep = (briefReadingTextSizeStep + 1) % BRIEF_READING_TEXT_SIZES.length;
@@ -4000,7 +4075,7 @@ function installBriefReadingControls(card, state){
         h.textContent = title;
         region.appendChild(h);
       }
-      const summary = card.querySelector('.brief-content .summary')?.textContent.trim();
+      const summary = card.querySelector('.brief-content .summary:not([hidden])')?.textContent.trim();
       if (summary){
         const p = document.createElement('p');
         p.className = 'brief-print-summary';
@@ -4035,6 +4110,7 @@ function installBriefReadingControls(card, state){
         stopBriefReadingSpeech(state);
         return;
       }
+      if (briefSpeech) stopBriefReadingSpeech(briefSpeech.state);
       stopReadAloud();
       const text = briefReadingTextParts(card).join('. ');
       if (!text) return;
@@ -4043,7 +4119,9 @@ function installBriefReadingControls(card, state){
       const voice = pickBriefReaderVoice(msg.lang);
       if (voice) msg.voice = voice;
       msg.rate = briefReadingSpeechRate();
-      msg.onend = msg.onerror = ()=>stopBriefReadingSpeech(state);
+      // A cancelled reading reports its end late: it must not silence the one begun since.
+      msg.onend = msg.onerror = ()=>{ if (briefSpeech?.msg === msg) stopBriefReadingSpeech(state); };
+      briefSpeech = {state, msg};
       listenBtn.classList.add('is-speaking');
       listenBtn.setAttribute('aria-label', u.briefListenStop);
       speechSynthesis.speak(msg);
@@ -4126,7 +4204,11 @@ function installBriefReadingControls(card, state){
       controls.append(copyBtn, status);
       state.copyBtn = copyBtn;
     }
-    controls.appendChild(shareBtn);
+    if (state.text){
+      controls.prepend(shareBtn);
+      state.waiting = [printBtn, listenBtn];
+      state.waiting.forEach(button=>{ button.disabled = true; });
+    } else controls.appendChild(shareBtn);
     row.appendChild(controls);
     state.textSizeBtn = textBtn;
     state.listenBtn = listenBtn;
@@ -4214,7 +4296,7 @@ function bindBriefReadingEvents(card){
 }
 function teardownBriefReadingCard(state){
   const {card, detailLink, scrollContainer, previewHtml} = state;
-  stopBriefReadingSpeech(state);
+  if (!briefSpeech?.state.text) stopBriefReadingSpeech(state);  // closing a card does not end the article's reading
   clearBriefRefHighlights(state);
   resetBriefReadingTextSize(card);
   removeBriefReadingControls(card, state);
@@ -4222,6 +4304,7 @@ function teardownBriefReadingCard(state){
   card.style.removeProperty('--brief-reveal-height');
   const preview = card.querySelector('.brief-preview');
   if (preview) preview.innerHTML = previewHtml;
+  card.querySelector('.summary[hidden]')?.removeAttribute('hidden');
   card.scrollTop = 0;
   scrollContainer?.removeAttribute('tabindex');
   detailLink?.setAttribute('aria-expanded', 'false');
@@ -4244,15 +4327,16 @@ function applyBriefReadingDom(card, grid, originalOrder){
   const state = {card, grid, originalOrder, detailLink, scrollContainer, previewHtml, refElements:{}};
   briefReadingState = state;
   installBriefReadingControls(card, state);
-  const brief = findBriefByKey(card.dataset.briefKey)
-    || findBriefById(card.dataset.briefId);
+  const page = readingPageOf(card);
   /* The full-page link is unconditional in reading mode: it appears the moment the
      card opens (after the restore snapshot is taken) and survives fetch failure or an
      empty parse; a successful populate rebuilds the content and re-appends it. */
-  if (brief) appendBriefFullLink(preview, briefPath(brief), UI[LANG].briefFullPage);
-  if (brief){
-    fetchBriefFullText(brief).then(data=>{
+  if (page){
+    appendBriefFullLink(preview, page, UI[LANG].briefFullPage);
+    fetchReadingText(card).then(data=>{
       if (briefReadingState!==state) return;
+      // A section's card is summed up by its first sentence, which the text now shown begins with.
+      if (isAnalysisSection(card) && data?.sections) card.querySelector('.summary').hidden = true;
       populateBriefPreview(preview, data, state);
     });
   }
@@ -4360,6 +4444,26 @@ document.addEventListener('keydown', event=>{
   changeWriterCard(()=>closeWriterCard());
 });
 
+// The card becomes the big one of its mosaic, in a movement where the browser can; `after` runs when it stands.
+function growBriefCard(card, after){
+  const grid = card.closest('.featured-grid');
+  const reflow = ()=>{ promoteBriefCard(grid, card); syncBriefRailHeights(); };
+  if (document.startViewTransition && !BRIEF_REDUCED_MOTION.matches){
+    // Operator 2026-10-08: the grow animation strained. Each click rebuilt all 25 editions
+    // (~100 ms with the page frozen) and every one of their 125 cards carried a transition
+    // name, so the browser snapshotted them all. Name only this edition's cards, only for
+    // this transition, and swap the two roles in place.
+    const cards = [...grid.children];
+    cards.forEach((node, index)=>{ node.style.viewTransitionName = `brief-card-${index}`; });
+    const transition = document.startViewTransition(reflow);
+    transition.finished.then(after).catch(()=>{}).finally(()=>{
+      cards.forEach(node=>{ node.style.viewTransitionName = ''; });
+    });
+  } else {
+    reflow();
+    after();
+  }
+}
 $('featured').addEventListener('click', event=>{
   const videoCard = event.target.closest('.brief-video-card');
   // A bulletin headline is an ordinary link to its Brief page.
@@ -4380,23 +4484,7 @@ $('featured').addEventListener('click', event=>{
     const key = choice.closest('.brief-page')?.dataset.editionKey;
     if (key && key===selectedBriefDate){
       selectedBriefIds.set(`${briefScope()}|${key}`, choice.dataset.briefSelect);
-      const grid = choice.closest('.featured-grid');
-      const reflow = ()=>{ promoteBriefCard(grid, choice); syncBriefRailHeights(); };
-      if (document.startViewTransition && !BRIEF_REDUCED_MOTION.matches){
-        // Operator 2026-10-08: the grow animation strained. Each click rebuilt all 25 editions
-        // (~100 ms with the page frozen) and every one of their 125 cards carried a transition
-        // name, so the browser snapshotted them all. Name only this edition's cards, only for
-        // this transition, and swap the two roles in place.
-        const cards = [...grid.children];
-        cards.forEach((card, index)=>{ card.style.viewTransitionName = `brief-card-${index}`; });
-        const transition = document.startViewTransition(reflow);
-        transition.finished.then(scheduleBriefReveal).catch(()=>{}).finally(()=>{
-          cards.forEach(card=>{ card.style.viewTransitionName = ''; });
-        });
-      } else {
-        reflow();
-        scheduleBriefReveal();
-      }
+      growBriefCard(choice, scheduleBriefReveal);
     }
     return;
   }
@@ -5596,9 +5684,21 @@ $('readerShare').addEventListener('click', async ()=>{
 });
 window.addEventListener('hashchange', syncFromHash);
 window.addEventListener('popstate', ()=>{
-  if (editionStale || analysisAddress() === (activeHomeView === 'analysis')) return;
-  setHomeView(analysisAddress() ? 'analysis' : 'briefs');
-  paintPageName();
+  const key = analysisKeyOf(location.pathname);
+  if (analysisAddress() === (activeHomeView === 'analysis') && key === analysisKey) return;
+  if (editionStale){
+    if (key || analysisKey) navigateFresh(location.href);
+    return;
+  }
+  if (!analysisAddress()){
+    setHomeView('briefs');
+    paintPageName();
+    return;
+  }
+  openAnalysis(key).then(opened=>{
+    if (opened) showAnalysis();
+    else if (analysisAsked === key) location.reload();
+  });
 });
 
 function renderBriefDateSelect(){
@@ -6563,6 +6663,8 @@ let activeHomeView = "briefs";
    #view=analysis), so a shared link, a reload and the browser's Back open it again. */
 const ANALYSIS_CARDS = [...document.querySelectorAll('#analysisTrack .brief-card')];
 const ANALYSIS_PAGE_CARDS = 5;
+let analysisKey = "";  // the article open in the view; '' is the list
+let analysisAsked = analysisKey;  // the last one asked for: an answer that comes late opens nothing
 let analysisDesk = TOPIC_IDS.has(ROUTE_TOPIC) ? ROUTE_TOPIC : null;  // whose cards the panel holds now
 function analysisScope(){
   if (TOPIC_IDS.has(ROUTE_TOPIC)) return ROUTE_TOPIC;
@@ -6570,12 +6672,16 @@ function analysisScope(){
 }
 function analysisUrl(){
   const desk = analysisScope();
-  return desk ? `${topicRoute(desk, LANG)}#view=analysis` : `/${LANG}/analysis/`;
+  return desk ? `${topicRoute(desk, LANG)}#view=analysis` : analysisRoute(LANG);
 }
+function analysisRoute(lang, key=''){ return `/${lang}/analysis/${key ? `${key}/` : ''}`; }
+function analysisKeyOf(path){ return path.match(/^\/(?:tr|en)\/analysis\/([a-z0-9-]+)\/$/)?.[1] || ''; }
+function analysisName(){ return analysisKey ? $('analysisArticleTitle').textContent : UI[LANG].analysisView; }
 function analysisAddress(){
-  return /^\/(?:tr|en)\/analysis\/$/.test(location.pathname) || homeHashParts()?.view === 'analysis';
+  return /^\/(?:tr|en)\/analysis\/(?:[a-z0-9-]+\/)?$/.test(location.pathname) || homeHashParts()?.view === 'analysis';
 }
 function homePath(){
+  if (analysisKeyOf(location.pathname)) return TOPIC_IDS.has(ROUTE_TOPIC) ? topicRoute(ROUTE_TOPIC, LANG) : frontHomeRoute(LANG);
   // A root page that took the address of Analiz or of a desk goes back to its own.
   return !TOPIC_IDS.has(ROUTE_TOPIC) && /^\/(?:tr|en)\/[a-z-]+\/$/.test(location.pathname)
     ? frontHomeRoute(LANG) : location.pathname + location.search;
@@ -6585,7 +6691,7 @@ function syncHomeViewAddress(push=false){
   const here = location.pathname + location.search;
   if (activeHomeView !== 'analysis' && !analysisAddress() && homePath() === here) return;
   const q = searchQuery.trim();
-  const next = activeHomeView === 'analysis' ? analysisUrl() : homePath() + (q ? `#q=${encodeURIComponent(q)}` : '');
+  const next = activeHomeView === 'analysis' ? (analysisKey ? analysisRoute(LANG, analysisKey) : analysisUrl()) : homePath() + (q ? `#q=${encodeURIComponent(q)}` : '');
   if (next !== here + location.hash) history[push ? 'pushState' : 'replaceState'](null, '', next);
 }
 function leaveAnalysisView(){
@@ -6594,12 +6700,73 @@ function leaveAnalysisView(){
   paintPageName();
   syncHomeViewAddress();
 }
+/* The tools under an article's cards are the open card's own. They act on the whole article, whose
+   text comes from its full page and stays out of sight here. */
+function installAnalysisTools(){
+  const whole = $('analysisWhole');
+  if (!whole) return;
+  const content = whole.querySelector('.brief-content');
+  const heading = document.createElement('h3');
+  heading.textContent = analysisName();
+  const summary = document.createElement('p');
+  summary.className = 'summary';
+  const opening = whole.querySelector('.analysis-opening').cloneNode(true);
+  opening.querySelectorAll('.citation').forEach(mark=>mark.remove());
+  summary.textContent = opening.textContent.trim();
+  content.prepend(heading, summary);
+  const preview = document.createElement('div');
+  preview.className = 'brief-preview';
+  whole.append(preview);
+  const state = {text:whole.querySelector('.analysis-article-text'), step:0,
+    detailLink:{href:new URL(analysisRoute(LANG, analysisKey), location.href).href}};
+  installBriefReadingControls(whole, state);
+  fetchPageText(`${analysisRoute(LANG, analysisKey)}full/`).then(data=>{
+    if (!data.sections) return;
+    populateBriefPreview(preview, data, state);
+    state.waiting.forEach(button=>{ button.disabled = false; });
+  });
+}
+/* An article opens in the view itself. Its title, cards and text are taken from the page at its
+   own address, which is this shell opened at it; '' goes back to the list. False: not opened. */
+async function openAnalysis(key){
+  analysisAsked = key;
+  let fresh = false;
+  if (key && $('analysisArticle').dataset.key !== key){
+    let found = null;
+    try {
+      const answer = await fetch(analysisRoute(LANG, key));
+      if (answer.ok) found = new DOMParser().parseFromString(await answer.text(), 'text/html').getElementById('analysisArticle');
+    } catch {}
+    if (analysisAsked !== key || found?.dataset.key !== key) return false;
+    resetBriefReading();
+    $('analysisArticle').replaceWith(document.adoptNode(found));
+    fresh = true;
+  }
+  resetBriefReading();
+  if (key !== analysisKey && briefSpeech?.state.text) stopBriefReadingSpeech(briefSpeech.state);
+  analysisKey = key;
+  if (fresh) installAnalysisTools();
+  $('analysisList').hidden = Boolean(key);
+  $('analysisArticle').hidden = !key;
+  return true;
+}
+let analysisListScroll = 0;
+function showAnalysis(){  // the view after a change of the article: named, laid out, its start in sight
+  setHomeView('analysis');
+  paintPageName();
+  syncBriefRailHeights();
+  if (!analysisKey){ scrollTo(0, analysisListScroll); return; }
+  const title = $('analysisArticleTitle');
+  if (title.getBoundingClientRect().top < 88) title.scrollIntoView();
+  title.focus({preventScroll:true});
+}
 function renderAnalyses(){
   const tab = $('analysisViewLink');
   if (!tab) return;
   const desk = analysisScope();
   if (desk !== analysisDesk){
     analysisDesk = desk;
+    openAnalysis('');
     const cards = ANALYSIS_CARDS.filter(card=>!desk || card.dataset.desk === desk);
     const pages = [];
     for (let start = 0; start < cards.length; start += ANALYSIS_PAGE_CARDS){
@@ -6631,6 +6798,30 @@ function updateAnalysisArrows(){
   $('analysisNext').disabled = behind <= 2;
 }
 if ($('analysisTrack')){
+  installAnalysisTools();  // the page of one article
+  $('analysisPanel').addEventListener('click', async event=>{
+    const card = event.target.closest('.brief-card');
+    const link = card && (event.target.closest('a[href]') || card.querySelector('.brief-detail-link'));
+    if (!link || !isPlainClick(event) || briefReadingState?.card === card
+        && !link.matches('.brief-detail-link, .brief-media-link')) return;
+    if (isAnalysisSection(card)){
+      // One step less than a Brief's card: the click that grows a small card also opens it.
+      if (!BRIEF_REVEAL_MEDIA.matches) return;
+      event.preventDefault();
+      if (editionStale) navigateFresh(link.href);
+      else if (card.classList.contains('brief-feature')) openBriefReading(card);
+      else growBriefCard(card, ()=>{ if (card.classList.contains('brief-feature')) openBriefReading(card); });
+      return;
+    }
+    event.preventDefault();
+    if (editionStale){ navigateFresh(link.href); return; }
+    const scroll = scrollY;
+    if (await openAnalysis(analysisKeyOf(link.pathname))){
+      analysisListScroll = scroll;
+      syncHomeViewAddress(true);
+      showAnalysis();
+    } else if (analysisAsked === analysisKeyOf(link.pathname)) location.assign(link.href);
+  });
   const turn = pages=>$('analysisTrack').scrollBy({left: pages * $('analysisTrack').clientWidth,
     behavior: BRIEF_REDUCED_MOTION.matches ? 'auto' : 'smooth'});
   $('analysisPrev').addEventListener('click', ()=>turn(-1));
@@ -6687,6 +6878,7 @@ $('homeViewNav').addEventListener('click', event=>{
     if (!isPlainClick(event)) return;
     event.preventDefault();
   }
+  if (!editionStale && $('analysisPanel')) openAnalysis('');  // Analiz leads to its list, also from an open article
   setHomeView(button.dataset.homeView);
   if (!editionStale){
     paintPageName();
