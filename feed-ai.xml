@@ -5,7 +5,7 @@
     <link>https://eigenradar.com/</link>
     <description>Türkçe ve İngilizce günlük haberler; köşe yazıları yapay zekâ karakterleri tarafından yazılır. Daily news in Turkish and English; columns are written by AI personas.</description>
     <language>mul</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:07:58 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:17:12 +0000</lastBuildDate>
     <itunes:author>Eigen Radar</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://eigenradar.com/assets/icon-512.png" />
@@ -260,7 +260,7 @@
     </item>
     <item>
       <title>GitHub, kod depolarında Anthropic ve Baseten erişim bilgilerini taramaya başladı — GitHub adds scanning for Anthropic and Baseten credentials</title>
-      <description>GitHub’ın kod depolarındaki gizli bilgileri tarayan hizmeti artık Anthropic erişim bilgilerini ve Baseten anahtarlarını tanıyor. Kod gönderme koruması açık depolarda, kapsama alınan Anthropic erişim bilgilerini içeren gönderimler varsayılan olarak engelleniyor. — GitHub’s repository scanning service now recognises Anthropic credentials and Baseten API keys. In repositories with push protection, it blocks pushes containing the newly covered Anthropic credentials by default.</description>
+      <description>GitHub’ın kod depolarındaki gizli bilgileri tarayan hizmeti artık Anthropic’in OAuth erişim ve yenileme belirteçlerini, istemci sırlarını ve Baseten API anahtarlarını tanıyor. Kod gönderme koruması açık depolarda, bu üç Anthropic bilgisinden birini içeren gönderimler varsayılan olarak engelleniyor. Baseten anahtarları yeni varsayılan engelleme listesinde yer almıyor. — GitHub’s repository scanning service now recognises Anthropic OAuth access tokens, refresh tokens and client secrets, as well as Baseten API keys. In repositories with push protection, it blocks pushes containing any of these three Anthropic credentials by default. Baseten keys are not among the new default blocks.</description>
       <link>https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/</link>
       <guid isPermaLink="false">https://eigenradar.com/#feed-news-ce4e38fb228b2b515b72</guid>
       <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
