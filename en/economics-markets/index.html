@@ -335,7 +335,7 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   .news-icon,.videos-icon,.markets-icon,.briefs-icon,.analysis-icon{display:none;width:18px;height:18px;flex:0 0 auto}
   .home-view{padding-top:10px}
   #briefsSection > .section-title .podcast-bar{margin-left:auto}
-  #briefsSection > .section-title .podcast-bar:not([hidden])+.date-select{margin-left:0}
+  #briefsSection > .section-title .podcast-bar:not([hidden])~.date-select{margin-left:0}
   .podcast-icon{
     display:inline-grid;place-items:center;flex:0 0 16px;width:16px;height:16px;
     font-size:.85rem;line-height:1;
@@ -411,7 +411,7 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   }
   /* Tablets keep the desktop's right-aligned date; the podcast bar beside it is a popover there. */
   @media(min-width:641px) and (max-width:1079px){
-    #briefsSection > .section-title .podcast-bar:not([hidden])+.date-select{margin-left:auto}
+    #briefsSection > .section-title .podcast-bar:not([hidden])~.date-select{margin-left:auto}
   }
   /* Operator 2026-10-01: the bar is about half again as wide on desktop, and Chromium
      only draws the native timeline once the control has room for it (190px hid it). */
@@ -827,6 +827,8 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     .analysis-tools .brief-reading-controls{display:contents}
   }
   .analysis-dates{display:flex;flex-wrap:wrap;gap:.2rem .5rem;margin:.9rem 0 0;color:var(--muted);font-size:.84rem}
+  .kept-archive{max-width:var(--page-max);margin:0 auto;padding:0 24px 26px}  /* the edge of the cards */
+  @media(max-width:640px){.kept-archive{padding-inline:20px}}
   .analysis-article-text{max-width:72ch;margin:1.1rem 0 0;line-height:1.65}
   .analysis-article-text h3{margin:1.4rem 0 .5rem;font-size:1.1rem}
   .analysis-article-text p{margin:0 0 .9rem}
@@ -1716,6 +1718,7 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
       <button class="home-view-button" id="briefsViewButton" type="button"
         data-home-view="briefs" aria-controls="briefsPanel" aria-pressed="true"
         aria-label="Briefs" title="Briefs"><svg class="briefs-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.7 8.5h16.6M3.7 15.5h16.6"/></g></svg><span class="briefs-label">Briefs</span></button>
+      <a class="home-view-button" id="analysisViewLink" data-home-view="analysis" href="/en/analysis/" aria-controls="analysisPanel" aria-label="Analysis" title="Analysis"><svg class="analysis-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--accent)" stroke-width="1.8"/><path d="M12 4.5 15 12H9z" fill="var(--accent)"/><path d="M9 12h6l-3 7.5z" fill="var(--amber)"/></svg><span class="analysis-label">Analysis</span></a>
       <span class="home-filter-anchor" id="homeFilterAnchor">
         <button class="home-view-button" id="newsViewButton" type="button"
           data-home-view="news" aria-controls="newsSection filters" aria-expanded="false" aria-pressed="false"
@@ -1770,6 +1773,7 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     <div class="podcast-bar" id="podcastBar" role="group" hidden></div>
     <select class="date-select" id="briefDateSel" aria-controls="featured podcastBar news writersGrid"
       aria-label="Edition date"><option value="2026-12-28|2" selected>December 28, 2026 ☀️</option></select>
+    <select class="date-select" id="analysisDateSel" aria-controls="analysisTrack" aria-label="Analysis week" hidden><option selected>28 December–3 January</option></select>
   </div>
   <div id="briefsPanel" class="home-view" aria-labelledby="briefsViewButton">
   <div class="brief-shell" id="briefShell">
@@ -1860,6 +1864,7 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   </div>
   </div>
 
+  <div class="home-view" id="analysisPanel" aria-labelledby="analysisViewLink" hidden><h2 class="visually-hidden">Analysis</h2><div class="brief-shell" id="analysisList"><button class="writer-carousel-arrow" id="analysisPrev" type="button" aria-controls="analysisTrack" aria-label="Older analysis" disabled><span aria-hidden="true">‹</span></button><div class="brief-track analysis-track" id="analysisTrack"><div class="brief-page" data-edition-key="analysis-2026-12-28" data-label="28 December–3 January"><div class="featured-grid brief-mosaic" data-cards="4"><article class="fcard brief-card brief-feature" data-brief-id="analysis-2026-12-26-economics-markets-pension-floor" data-desk="economics-markets" aria-labelledby="analysis-heading-economics-markets-2026-12-28-0"><figure class="brief-media"><a class="brief-media-link" href="/en/analysis/2026-12-26-economics-markets-pension-floor/" aria-labelledby="analysis-heading-economics-markets-2026-12-28-0"><picture><img src="/assets/briefs/2026-12-23/turkiye-2027-minimum-wage-decision-1280.1d3613f6a8da.webp" alt="Representative image of bread, lentils, bulgur, eggs and vegetables on a kitchen table in Türkiye. The net minimum wage stayed at 28,075.50 lira throughout 2026 and rises to 36,521.10 lira on 1 January 2027." width="1280" height="720" loading="lazy" decoding="async"></picture></a><span class="ai-image-mark">AI image</span></figure><div class="brief-content"><h3 id="analysis-heading-economics-markets-2026-12-28-0"><a class="brief-detail-link" href="/en/analysis/2026-12-26-economics-markets-pension-floor/">SSK and Bağ-Kur pensions nearly match the minimum wage in yearly increase, while the pension floor waits on Parliament</a></h3><p class="summary">In January 2027 Türkiye’s net minimum wage will rise by 30.08%. Pensions from SSK (for employees) and Bağ-Kur (for the self-employed) that get no Treasury top-up will rise by about 10.4% if inflation comes in as expected. The gap looks large, but these pensions had already risen by 17.76% in July. Counted together, the two rises almost equal the wage increase over the year. What is expected to fall behind even over the full year is the coefficient that sets retired civil servants’ pensions. Unless Parliament raises the floor enough, people on the lowest pensions will fall behind too.</p><small class="radar-stamp"><time datetime="2026-12-28">December 28, 2026</time></small></div></article><article class="fcard brief-card brief-rail-card" data-brief-id="analysis-2026-12-27-economics-markets-china-industry-profits" data-desk="economics-markets" aria-labelledby="analysis-heading-economics-markets-2026-12-28-1"><figure class="brief-media"><a class="brief-media-link" href="/en/analysis/2026-12-27-economics-markets-china-industry-profits/" aria-labelledby="analysis-heading-economics-markets-2026-12-28-1"><picture><img src="/assets/briefs/2026-12-27/china-industrial-profits-november-slowdown-1280.0268e4248867.webp" alt="Representative image of a red and a grey car body in a car factory in China. Industrial profits rose only 4.9 per cent year on year in November, after 20.1 per cent in October. Carmakers’ profits fell by 28.5 per cent over eleven months." width="1280" height="720" loading="lazy" decoding="async"></picture></a><span class="ai-image-mark">AI image</span></figure><div class="brief-content"><h3 id="analysis-heading-economics-markets-2026-12-28-1"><a class="brief-detail-link" href="/en/analysis/2026-12-27-economics-markets-china-industry-profits/">Three Chinese industries added more profit than industry as a whole</a></h3><p class="summary">Profits at China’s larger industrial firms in January–November were about 961 billion yuan higher than a year earlier, by our calculation from the published growth rates. Just three industries, electronics manufacturing, coal mining and non-ferrous metal processing, earned about 1.03 trillion yuan more. The combined profit of the other industries fell. The increase in vehicle exports also matches only part of the fall in domestic sales. Beijing plans to regulate capacity in the solar and battery industries in 2027. If some production lines close, profits at the remaining factories could be protected. Raising household spending is a different problem.</p><small class="radar-stamp"><time datetime="2026-12-28">December 28, 2026</time></small></div></article><article class="fcard brief-card brief-rail-card" data-brief-id="analysis-2026-12-27-economics-markets-turkiye-company-debt" data-desk="economics-markets" aria-labelledby="analysis-heading-economics-markets-2026-12-28-2"><figure class="brief-media"><a class="brief-media-link" href="/en/analysis/2026-12-27-economics-markets-turkiye-company-debt/" aria-labelledby="analysis-heading-economics-markets-2026-12-28-2"><picture><img src="/assets/briefs/2026-12-26/turkiye-corporate-bond-missed-payments-1280.cd711a15a3bb.webp" alt="Representative image of a customer in a dark green coat at a brokerage counter. Three companies in Türkiye failed to pay investors on 25 December; Borsa Istanbul is moving three other securities of Bulls Yatırım to its watchlist market." width="1280" height="720" loading="lazy" decoding="async"></picture></a><span class="ai-image-mark">AI image</span></figure><div class="brief-content"><h3 id="analysis-heading-economics-markets-2026-12-28-2"><a class="brief-detail-link" href="/en/analysis/2026-12-27-economics-markets-turkiye-company-debt/">Bond issuance has slowed in Türkiye, and renewing debt could get harder</a></h3><p class="summary">Eight companies were linked to the 11 securities with missed payments in Türkiye on 21–25 December. By our check, all eight had appeared in an earlier disruption. The real risk is that payment problems spread beyond that list. The private sector’s issues of debt securities such as bonds and notes fell from an average of 131 a month in the third quarter to 71 in October–November. If companies that have never missed a payment also struggle to find buyers to renew their debt, the problem will spread beyond the familiar names. There is no evidence yet that this has begun.</p><small class="radar-stamp"><time datetime="2026-12-28">December 28, 2026</time></small></div></article><article class="fcard brief-card brief-rail-card" data-brief-id="analysis-2026-12-27-economics-markets-us-core-inflation" data-desk="economics-markets" aria-labelledby="analysis-heading-economics-markets-2026-12-28-3"><figure class="brief-media"><a class="brief-media-link" href="/en/analysis/2026-12-27-economics-markets-us-core-inflation/" aria-labelledby="analysis-heading-economics-markets-2026-12-28-3"><picture><img src="/assets/briefs/2026-12-24/us-diesel-below-five-dollars-gallon-1280.c8f8c3977cb8.webp" alt="Representative image of a diesel fuel nozzle seated in the aluminium side fuel tank of a freight truck in the United States, as the average US diesel price fell below 5 dollars a gallon for the first time since July." width="1280" height="720" loading="lazy" decoding="async"></picture></a><span class="ai-image-mark">AI image</span></figure><div class="brief-content"><h3 id="analysis-heading-economics-markets-2026-12-28-3"><a class="brief-detail-link" href="/en/analysis/2026-12-27-economics-markets-us-core-inflation/">US annual core inflation has picked up, and fuel’s estimated first effect is not enough to explain the autumn rise</a></h3><p class="summary">The US personal consumption expenditures price index excluding food and energy (core PCE) rose 3.4% in November from a year earlier, the highest rate since November 2023. Yet petrol and diesel have become cheaper over the past month. When we set a Fed economist’s model against the price data, the estimated first effect of the fuel increases is too small to explain the autumn pickup. Cheaper fuel at the pump is therefore not enough, on its own, to signal lower interest rates.</p><small class="radar-stamp"><time datetime="2026-12-28">December 28, 2026</time></small></div></article></div></div></div><button class="writer-carousel-arrow" id="analysisNext" type="button" aria-controls="analysisTrack" aria-label="Newer analysis" disabled><span aria-hidden="true">›</span></button></div><div class="analysis-article" id="analysisArticle" hidden></div></div>
   <div class="home-view news-section" id="newsSection" aria-labelledby="newsViewButton">
   <h2 class="visually-hidden" id="newsTitle">Latest Stories</h2>
   <div class="news-grid" id="news"></div>
@@ -3300,14 +3305,15 @@ function measureBriefPageHeight(page){
   return grid ? Math.ceil(grid.scrollHeight) : 0;
 }
 function syncBriefDeckHeight(){
-  const track = $('featured');
-  if (!track) return;
+  const pages = briefTrackPages();
+  sizeDeck($('featured'), pages, pages.find(page=>page.dataset.editionKey===selectedBriefDate)
+    || pages[briefPageIndex()] || pages[pages.length - 1]);
+  if ($('analysisTrack')) sizeDeck($('analysisTrack'), analysisPages(), analysisPages()[analysisPageAt]);
+}
+function sizeDeck(track, pages, activePage){
   // Every width (operator 2026-10-01): mosaic pages differ in height, and the deck would
   // otherwise take the tallest edition's height and leave a gap under a shorter one.
-  const pages = briefTrackPages();
-  if (!pages.length) return;
-  const activePage = pages.find(page=>page.dataset.editionKey===selectedBriefDate)
-    || pages[briefPageIndex()] || pages[pages.length - 1];
+  if (!track || !activePage) return;
   pages.forEach(page=>{
     page.style.height = '';
     page.style.overflow = '';
@@ -5736,8 +5742,7 @@ function renderBriefDateSelect(){
    a dead run on its left. Fit the box to the selected label (text + paddings + borders);
    field-sizing:content does the same where the engine supports it. */
 let briefDateMeasureContext = null;
-function fitBriefDateSelect(){
-  const sel = $('briefDateSel');
+function fitBriefDateSelect(sel = $('briefDateSel')){
   const label = (sel.selectedOptions[0]?.textContent || '').replace(/[\u2066\u2069]/g, '');
   if (!label){ sel.style.width = ''; return; }
   const cs = getComputedStyle(sel);
@@ -6667,8 +6672,9 @@ let activeHomeView = "briefs";
 /* Analiz: the articles stand in the page since the build, in Gündem's mosaic. The home shows
    every desk's, a desk its own; the view has an address of its own (/tr/analysis/, on a desk
    #view=analysis), so a shared link, a reload and the browser's Back open it again. */
-const ANALYSIS_CARDS = [...document.querySelectorAll('#analysisTrack .brief-card')];
-const ANALYSIS_PAGE_CARDS = 5;
+/* The build chose every page's cards: the home its newest articles and the closed weeks, a desk one page a week. */
+function analysisPages(){ return [...$('analysisTrack').children]; }  // newest first
+let analysisPageAt = 0;
 let analysisKey = "";  // the article open in the view; '' is the list
 let analysisAsked = analysisKey;  // the last one asked for: an answer that comes late opens nothing
 let analysisDesk = TOPIC_IDS.has(ROUTE_TOPIC) ? ROUTE_TOPIC : null;  // whose cards the panel holds now
@@ -6773,35 +6779,85 @@ function renderAnalyses(){
   if (desk !== analysisDesk){
     analysisDesk = desk;
     openAnalysis('');
-    const cards = ANALYSIS_CARDS.filter(card=>!desk || card.dataset.desk === desk);
-    const pages = [];
-    for (let start = 0; start < cards.length; start += ANALYSIS_PAGE_CARDS){
-      const page = document.createElement('div');
-      page.className = 'brief-page';
-      page.dataset.editionKey = `analysis-${start}`;
-      const grid = document.createElement('div');
-      grid.className = 'featured-grid brief-mosaic';
-      const shown = cards.slice(start, start + ANALYSIS_PAGE_CARDS);
-      grid.dataset.cards = String(shown.length);
-      shown.forEach((card, index)=>{
-        card.classList.toggle('brief-feature', index === 0);
-        card.classList.toggle('brief-rail-card', index > 0);
-      });
-      grid.append(...shown);
-      page.append(grid);
-      pages.push(page);
-    }
-    $('analysisTrack').replaceChildren(...pages);
   }
-  tab.hidden = !$('analysisTrack').children.length;
+  const desks = $('analysisPanel').dataset.desks;  // on the home: the desks that have a list
+  tab.hidden = Boolean(desk && desks !== undefined && !desks.split(' ').includes(desk));
   if (tab.hidden && activeHomeView === 'analysis') activeHomeView = 'briefs';
+  if (analysisHeld === desk) paintAnalysisPages();
+  holdAnalysisPages();
 }
-function updateAnalysisArrows(){
-  const track = $('analysisTrack');
-  if (!track) return;
-  const behind = Math.abs(track.scrollLeft);  // 0 at the newest page: the track runs right to left
-  $('analysisPrev').disabled = behind >= track.scrollWidth - track.clientWidth - 2;
-  $('analysisNext').disabled = behind <= 2;
+function paintAnalysisPages(){
+  // The menu lists the pages of the track, in Gündem's own row format.
+  const sel = $('analysisDateSel');
+  sel.innerHTML = analysisPages().map(page=>`<option value="${page.dataset.editionKey}" dir="rtl">\u2066${escapeHTML(page.dataset.label)}\u2069</option>`).join('');
+  sel.selectedIndex = analysisPageAt;
+  paintDateSelects();
+  analysisDeckObserver?.disconnect();
+  if (typeof ResizeObserver === 'function'){
+    analysisDeckObserver = new ResizeObserver(()=>syncBriefDeckHeight());
+    $('analysisTrack').querySelectorAll('.featured-grid').forEach(grid=>analysisDeckObserver.observe(grid));
+  }
+}
+/* A desk picked on the home shows its own list, taken from the desk's page once the view is open.
+   Until it is there the old one is out of sight; without an answer the reader is back in Gündem. */
+let analysisHeld = analysisDesk;  // whose pages the track holds
+const analysisLists = new Map();
+let analysisAwaited = null;  // the desk whose page is on its way
+async function holdAnalysisPages(){
+  const desk = analysisDesk;
+  if (activeHomeView !== 'analysis') return;
+  $('analysisList').style.visibility = analysisHeld === desk ? '' : 'hidden';
+  if (analysisHeld === desk) return;
+  if (!analysisLists.has(analysisHeld)) analysisLists.set(analysisHeld, analysisPages());
+  if (!analysisLists.has(desk)){
+    if (analysisAwaited === desk) return;
+    analysisAwaited = desk;
+    let pages = [];
+    try {
+      const answer = await fetch(topicRoute(desk, LANG));
+      if (answer.ok) pages = [...new DOMParser().parseFromString(await answer.text(), 'text/html')
+        .getElementById('analysisTrack')?.children || []];
+    } catch {}
+    if (analysisAwaited !== desk) return;
+    analysisAwaited = null;
+    if (desk !== analysisDesk) return;  // another one was picked meanwhile
+    if (!pages.length){ leaveAnalysisView(); return; }
+    analysisLists.set(desk, pages.map(page=>document.adoptNode(page)));
+  }
+  analysisHeld = desk;
+  $('analysisTrack').replaceChildren(...analysisLists.get(desk));
+  $('analysisList').style.visibility = '';
+  analysisPageAt = 0;
+  paintAnalysisPages();
+  showAnalysisPage(0, false);
+}
+let analysisDeckObserver = null;
+function paintDateSelects(){  // one date menu at a time: the edition's, or in the Analiz list its pages'
+  const sel = $('analysisDateSel');
+  if (!sel) return;
+  const analysis = activeHomeView === 'analysis';
+  $('briefDateSel').hidden = analysis;
+  sel.hidden = !analysis || Boolean(analysisKey) || analysisHeld !== analysisDesk;
+  if (!sel.hidden) fitBriefDateSelect(sel);
+}
+// Page 0 is the newest; the track runs right to left, so older pages lie at negative offsets.
+function adoptAnalysisPage(at){
+  analysisPageAt = at;
+  $('analysisPrev').disabled = at >= analysisPages().length - 1;
+  $('analysisNext').disabled = at <= 0;
+  $('analysisDateSel').selectedIndex = at;
+  fitBriefDateSelect($('analysisDateSel'));
+  syncBriefDeckHeight();
+}
+function analysisPageStep(){
+  const pages = analysisPages();
+  return (pages.length > 1 && pages[0].offsetLeft - pages[1].offsetLeft) || $('analysisTrack').clientWidth || 1;
+}
+function showAnalysisPage(at, smooth){
+  if (!analysisPages()[at]) return;
+  adoptAnalysisPage(at);
+  $('analysisTrack').scrollTo({left: -at * analysisPageStep(),
+    behavior: smooth && !BRIEF_REDUCED_MOTION.matches ? 'smooth' : 'auto'});
 }
 if ($('analysisTrack')){
   installAnalysisTools();  // the page of one article
@@ -6828,12 +6884,21 @@ if ($('analysisTrack')){
       showAnalysis();
     } else if (analysisAsked === analysisKeyOf(link.pathname)) location.assign(link.href);
   });
-  const turn = pages=>$('analysisTrack').scrollBy({left: pages * $('analysisTrack').clientWidth,
-    behavior: BRIEF_REDUCED_MOTION.matches ? 'auto' : 'smooth'});
-  $('analysisPrev').addEventListener('click', ()=>turn(-1));
-  $('analysisNext').addEventListener('click', ()=>turn(1));
-  $('analysisTrack').addEventListener('scroll', updateAnalysisArrows, {passive:true});
-  addEventListener('resize', updateAnalysisArrows);
+  $('analysisPrev').addEventListener('click', ()=>showAnalysisPage(analysisPageAt + 1, true));
+  $('analysisNext').addEventListener('click', ()=>showAnalysisPage(analysisPageAt - 1, true));
+  $('analysisDateSel').addEventListener('change', event=>showAnalysisPage(event.target.selectedIndex, false));
+  // A swipe is adopted once it has come to rest.
+  let settle = 0;
+  $('analysisTrack').addEventListener('scroll', ()=>{
+    clearTimeout(settle);
+    settle = setTimeout(()=>{
+      if (!$('analysisTrack').clientWidth) return;
+      const at = Math.min(analysisPages().length - 1, Math.round(Math.abs($('analysisTrack').scrollLeft) / analysisPageStep()));
+      if (at !== analysisPageAt) adoptAnalysisPage(at);
+    }, 120);
+  }, {passive:true});
+  enableCarouselMouseDrag($('analysisTrack'));
+  addEventListener('resize', ()=>showAnalysisPage(analysisPageAt, false));
 }
 function homeViewUrl(view){
   if (view === 'analysis') return analysisUrl();
@@ -6868,7 +6933,9 @@ function setHomeView(view){
     if (view === 'analysis') analysisTab.setAttribute('aria-current', 'page');
     else analysisTab.removeAttribute('aria-current');
     $('analysisPanel').hidden = view !== 'analysis';
-    if (view === 'analysis') requestAnimationFrame(()=>{ syncBriefRailHeights(); updateAnalysisArrows(); });
+    paintDateSelects();
+    holdAnalysisPages();
+    if (view === 'analysis') requestAnimationFrame(()=>{ syncBriefRailHeights(); showAnalysisPage(analysisPageAt, false); });
   }
   $('briefsSection').dataset.activeHomeView = view;
   if (view === 'briefs') {

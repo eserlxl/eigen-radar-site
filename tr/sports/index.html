@@ -335,7 +335,7 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   .news-icon,.videos-icon,.markets-icon,.briefs-icon,.analysis-icon{display:none;width:18px;height:18px;flex:0 0 auto}
   .home-view{padding-top:10px}
   #briefsSection > .section-title .podcast-bar{margin-left:auto}
-  #briefsSection > .section-title .podcast-bar:not([hidden])+.date-select{margin-left:0}
+  #briefsSection > .section-title .podcast-bar:not([hidden])~.date-select{margin-left:0}
   .podcast-icon{
     display:inline-grid;place-items:center;flex:0 0 16px;width:16px;height:16px;
     font-size:.85rem;line-height:1;
@@ -411,7 +411,7 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
   }
   /* Tablets keep the desktop's right-aligned date; the podcast bar beside it is a popover there. */
   @media(min-width:641px) and (max-width:1079px){
-    #briefsSection > .section-title .podcast-bar:not([hidden])+.date-select{margin-left:auto}
+    #briefsSection > .section-title .podcast-bar:not([hidden])~.date-select{margin-left:auto}
   }
   /* Operator 2026-10-01: the bar is about half again as wide on desktop, and Chromium
      only draws the native timeline once the control has room for it (190px hid it). */
@@ -827,6 +827,8 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     .analysis-tools .brief-reading-controls{display:contents}
   }
   .analysis-dates{display:flex;flex-wrap:wrap;gap:.2rem .5rem;margin:.9rem 0 0;color:var(--muted);font-size:.84rem}
+  .kept-archive{max-width:var(--page-max);margin:0 auto;padding:0 24px 26px}  /* the edge of the cards */
+  @media(max-width:640px){.kept-archive{padding-inline:20px}}
   .analysis-article-text{max-width:72ch;margin:1.1rem 0 0;line-height:1.65}
   .analysis-article-text h3{margin:1.4rem 0 .5rem;font-size:1.1rem}
   .analysis-article-text p{margin:0 0 .9rem}
@@ -3320,14 +3322,15 @@ function measureBriefPageHeight(page){
   return grid ? Math.ceil(grid.scrollHeight) : 0;
 }
 function syncBriefDeckHeight(){
-  const track = $('featured');
-  if (!track) return;
+  const pages = briefTrackPages();
+  sizeDeck($('featured'), pages, pages.find(page=>page.dataset.editionKey===selectedBriefDate)
+    || pages[briefPageIndex()] || pages[pages.length - 1]);
+  if ($('analysisTrack')) sizeDeck($('analysisTrack'), analysisPages(), analysisPages()[analysisPageAt]);
+}
+function sizeDeck(track, pages, activePage){
   // Every width (operator 2026-10-01): mosaic pages differ in height, and the deck would
   // otherwise take the tallest edition's height and leave a gap under a shorter one.
-  const pages = briefTrackPages();
-  if (!pages.length) return;
-  const activePage = pages.find(page=>page.dataset.editionKey===selectedBriefDate)
-    || pages[briefPageIndex()] || pages[pages.length - 1];
+  if (!track || !activePage) return;
   pages.forEach(page=>{
     page.style.height = '';
     page.style.overflow = '';
@@ -5756,8 +5759,7 @@ function renderBriefDateSelect(){
    a dead run on its left. Fit the box to the selected label (text + paddings + borders);
    field-sizing:content does the same where the engine supports it. */
 let briefDateMeasureContext = null;
-function fitBriefDateSelect(){
-  const sel = $('briefDateSel');
+function fitBriefDateSelect(sel = $('briefDateSel')){
   const label = (sel.selectedOptions[0]?.textContent || '').replace(/[\u2066\u2069]/g, '');
   if (!label){ sel.style.width = ''; return; }
   const cs = getComputedStyle(sel);
@@ -6687,8 +6689,9 @@ let activeHomeView = "briefs";
 /* Analiz: the articles stand in the page since the build, in Gündem's mosaic. The home shows
    every desk's, a desk its own; the view has an address of its own (/tr/analysis/, on a desk
    #view=analysis), so a shared link, a reload and the browser's Back open it again. */
-const ANALYSIS_CARDS = [...document.querySelectorAll('#analysisTrack .brief-card')];
-const ANALYSIS_PAGE_CARDS = 5;
+/* The build chose every page's cards: the home its newest articles and the closed weeks, a desk one page a week. */
+function analysisPages(){ return [...$('analysisTrack').children]; }  // newest first
+let analysisPageAt = 0;
 let analysisKey = "";  // the article open in the view; '' is the list
 let analysisAsked = analysisKey;  // the last one asked for: an answer that comes late opens nothing
 let analysisDesk = TOPIC_IDS.has(ROUTE_TOPIC) ? ROUTE_TOPIC : null;  // whose cards the panel holds now
@@ -6793,35 +6796,85 @@ function renderAnalyses(){
   if (desk !== analysisDesk){
     analysisDesk = desk;
     openAnalysis('');
-    const cards = ANALYSIS_CARDS.filter(card=>!desk || card.dataset.desk === desk);
-    const pages = [];
-    for (let start = 0; start < cards.length; start += ANALYSIS_PAGE_CARDS){
-      const page = document.createElement('div');
-      page.className = 'brief-page';
-      page.dataset.editionKey = `analysis-${start}`;
-      const grid = document.createElement('div');
-      grid.className = 'featured-grid brief-mosaic';
-      const shown = cards.slice(start, start + ANALYSIS_PAGE_CARDS);
-      grid.dataset.cards = String(shown.length);
-      shown.forEach((card, index)=>{
-        card.classList.toggle('brief-feature', index === 0);
-        card.classList.toggle('brief-rail-card', index > 0);
-      });
-      grid.append(...shown);
-      page.append(grid);
-      pages.push(page);
-    }
-    $('analysisTrack').replaceChildren(...pages);
   }
-  tab.hidden = !$('analysisTrack').children.length;
+  const desks = $('analysisPanel').dataset.desks;  // on the home: the desks that have a list
+  tab.hidden = Boolean(desk && desks !== undefined && !desks.split(' ').includes(desk));
   if (tab.hidden && activeHomeView === 'analysis') activeHomeView = 'briefs';
+  if (analysisHeld === desk) paintAnalysisPages();
+  holdAnalysisPages();
 }
-function updateAnalysisArrows(){
-  const track = $('analysisTrack');
-  if (!track) return;
-  const behind = Math.abs(track.scrollLeft);  // 0 at the newest page: the track runs right to left
-  $('analysisPrev').disabled = behind >= track.scrollWidth - track.clientWidth - 2;
-  $('analysisNext').disabled = behind <= 2;
+function paintAnalysisPages(){
+  // The menu lists the pages of the track, in Gündem's own row format.
+  const sel = $('analysisDateSel');
+  sel.innerHTML = analysisPages().map(page=>`<option value="${page.dataset.editionKey}" dir="rtl">\u2066${escapeHTML(page.dataset.label)}\u2069</option>`).join('');
+  sel.selectedIndex = analysisPageAt;
+  paintDateSelects();
+  analysisDeckObserver?.disconnect();
+  if (typeof ResizeObserver === 'function'){
+    analysisDeckObserver = new ResizeObserver(()=>syncBriefDeckHeight());
+    $('analysisTrack').querySelectorAll('.featured-grid').forEach(grid=>analysisDeckObserver.observe(grid));
+  }
+}
+/* A desk picked on the home shows its own list, taken from the desk's page once the view is open.
+   Until it is there the old one is out of sight; without an answer the reader is back in Gündem. */
+let analysisHeld = analysisDesk;  // whose pages the track holds
+const analysisLists = new Map();
+let analysisAwaited = null;  // the desk whose page is on its way
+async function holdAnalysisPages(){
+  const desk = analysisDesk;
+  if (activeHomeView !== 'analysis') return;
+  $('analysisList').style.visibility = analysisHeld === desk ? '' : 'hidden';
+  if (analysisHeld === desk) return;
+  if (!analysisLists.has(analysisHeld)) analysisLists.set(analysisHeld, analysisPages());
+  if (!analysisLists.has(desk)){
+    if (analysisAwaited === desk) return;
+    analysisAwaited = desk;
+    let pages = [];
+    try {
+      const answer = await fetch(topicRoute(desk, LANG));
+      if (answer.ok) pages = [...new DOMParser().parseFromString(await answer.text(), 'text/html')
+        .getElementById('analysisTrack')?.children || []];
+    } catch {}
+    if (analysisAwaited !== desk) return;
+    analysisAwaited = null;
+    if (desk !== analysisDesk) return;  // another one was picked meanwhile
+    if (!pages.length){ leaveAnalysisView(); return; }
+    analysisLists.set(desk, pages.map(page=>document.adoptNode(page)));
+  }
+  analysisHeld = desk;
+  $('analysisTrack').replaceChildren(...analysisLists.get(desk));
+  $('analysisList').style.visibility = '';
+  analysisPageAt = 0;
+  paintAnalysisPages();
+  showAnalysisPage(0, false);
+}
+let analysisDeckObserver = null;
+function paintDateSelects(){  // one date menu at a time: the edition's, or in the Analiz list its pages'
+  const sel = $('analysisDateSel');
+  if (!sel) return;
+  const analysis = activeHomeView === 'analysis';
+  $('briefDateSel').hidden = analysis;
+  sel.hidden = !analysis || Boolean(analysisKey) || analysisHeld !== analysisDesk;
+  if (!sel.hidden) fitBriefDateSelect(sel);
+}
+// Page 0 is the newest; the track runs right to left, so older pages lie at negative offsets.
+function adoptAnalysisPage(at){
+  analysisPageAt = at;
+  $('analysisPrev').disabled = at >= analysisPages().length - 1;
+  $('analysisNext').disabled = at <= 0;
+  $('analysisDateSel').selectedIndex = at;
+  fitBriefDateSelect($('analysisDateSel'));
+  syncBriefDeckHeight();
+}
+function analysisPageStep(){
+  const pages = analysisPages();
+  return (pages.length > 1 && pages[0].offsetLeft - pages[1].offsetLeft) || $('analysisTrack').clientWidth || 1;
+}
+function showAnalysisPage(at, smooth){
+  if (!analysisPages()[at]) return;
+  adoptAnalysisPage(at);
+  $('analysisTrack').scrollTo({left: -at * analysisPageStep(),
+    behavior: smooth && !BRIEF_REDUCED_MOTION.matches ? 'smooth' : 'auto'});
 }
 if ($('analysisTrack')){
   installAnalysisTools();  // the page of one article
@@ -6848,12 +6901,21 @@ if ($('analysisTrack')){
       showAnalysis();
     } else if (analysisAsked === analysisKeyOf(link.pathname)) location.assign(link.href);
   });
-  const turn = pages=>$('analysisTrack').scrollBy({left: pages * $('analysisTrack').clientWidth,
-    behavior: BRIEF_REDUCED_MOTION.matches ? 'auto' : 'smooth'});
-  $('analysisPrev').addEventListener('click', ()=>turn(-1));
-  $('analysisNext').addEventListener('click', ()=>turn(1));
-  $('analysisTrack').addEventListener('scroll', updateAnalysisArrows, {passive:true});
-  addEventListener('resize', updateAnalysisArrows);
+  $('analysisPrev').addEventListener('click', ()=>showAnalysisPage(analysisPageAt + 1, true));
+  $('analysisNext').addEventListener('click', ()=>showAnalysisPage(analysisPageAt - 1, true));
+  $('analysisDateSel').addEventListener('change', event=>showAnalysisPage(event.target.selectedIndex, false));
+  // A swipe is adopted once it has come to rest.
+  let settle = 0;
+  $('analysisTrack').addEventListener('scroll', ()=>{
+    clearTimeout(settle);
+    settle = setTimeout(()=>{
+      if (!$('analysisTrack').clientWidth) return;
+      const at = Math.min(analysisPages().length - 1, Math.round(Math.abs($('analysisTrack').scrollLeft) / analysisPageStep()));
+      if (at !== analysisPageAt) adoptAnalysisPage(at);
+    }, 120);
+  }, {passive:true});
+  enableCarouselMouseDrag($('analysisTrack'));
+  addEventListener('resize', ()=>showAnalysisPage(analysisPageAt, false));
 }
 function homeViewUrl(view){
   if (view === 'analysis') return analysisUrl();
@@ -6888,7 +6950,9 @@ function setHomeView(view){
     if (view === 'analysis') analysisTab.setAttribute('aria-current', 'page');
     else analysisTab.removeAttribute('aria-current');
     $('analysisPanel').hidden = view !== 'analysis';
-    if (view === 'analysis') requestAnimationFrame(()=>{ syncBriefRailHeights(); updateAnalysisArrows(); });
+    paintDateSelects();
+    holdAnalysisPages();
+    if (view === 'analysis') requestAnimationFrame(()=>{ syncBriefRailHeights(); showAnalysisPage(analysisPageAt, false); });
   }
   $('briefsSection').dataset.activeHomeView = view;
   if (view === 'briefs') {
