@@ -5657,7 +5657,7 @@ function enterFrontPage(){
   syncHomeViewAddress();
 }
 $('homeLink').addEventListener('click', e => {
-  if (!isPlainClick(e) || TOPIC_IDS.has(ROUTE_TOPIC)) return;
+  if (!isPlainClick(e) || !DATA || TOPIC_IDS.has(ROUTE_TOPIC)) return;
   if (FRONT_PAGE_AVAILABLE){
     e.preventDefault();
     // Pressing the logo again on the front page opens a random desk, never the one just left
@@ -7075,7 +7075,7 @@ function setTopic(id){
 }
 $('topicSwitch').addEventListener('click', e=>{
   const b = e.target.closest('.topic-btn');
-  if (!b || !isPlainClick(e)) return;
+  if (!b || !isPlainClick(e) || !DATA) return;  // before the page's data a desk opens on its own page
   if (editionStale){
     try { localStorage.setItem('topic', b.dataset.topic); } catch {}
     e.preventDefault();
