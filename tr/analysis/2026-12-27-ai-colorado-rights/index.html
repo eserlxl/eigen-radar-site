@@ -1772,8 +1772,8 @@ document.querySelector('meta[name="theme-color"]').content=t==='light'?'#c7d2e0'
     </nav>
     <div class="podcast-bar" id="podcastBar" role="group" hidden></div>
     <select class="date-select" id="briefDateSel" aria-controls="featured podcastBar news writersGrid"
-      aria-label="Baskı tarihi"><option value="2026-12-31|1" selected>31 Aralık 2026 ☕</option></select>
-    <select class="date-select" id="analysisDateSel" aria-controls="analysisTrack" aria-label="Analiz haftası" hidden><option selected>Güncel</option></select>
+      aria-label="Baskı tarihi"><option value="2026-12-31|1" selected>⁦31 Aralık 2026 ☕⁩</option></select>
+    <select class="date-select" id="analysisDateSel" aria-controls="analysisTrack" aria-label="Analiz haftası" hidden><option selected>⁦Güncel⁩</option></select>
   </div>
   <div id="briefsPanel" class="home-view" aria-labelledby="briefsViewButton" hidden>
   <div class="brief-shell" id="briefShell">
@@ -1840,6 +1840,8 @@ const UI = {
   tr: {
     htmlLang:"tr",
     aiImageMark:"YZ görseli",
+    brief_editors_choice:"Editörün seçimi",
+    brief_bilge:"Bilge | YZ Muhabiri",
     siteName:"Eigen Radar",
     nextTopic:"Sonraki konu",
     frontPageBadge:"Ana Sayfa",
@@ -1941,6 +1943,8 @@ const UI = {
   en: {
     htmlLang:"en",
     aiImageMark:"AI image",
+    brief_editors_choice:"Editor's choice",
+    brief_bilge:"Bilge | AI Reporter",
     siteName:"Eigen Radar",
     nextTopic:"Next topic",
     frontPageBadge:"Front Page",
@@ -2106,7 +2110,7 @@ document.addEventListener('error', event=>{
   }
 }, true);
 
-const ROUTE_DATA_URL = "/assets/data/app-26603187.json";
+const ROUTE_DATA_URL = "/assets/data/app-cdcc4c79.json";
 const FILE_ASSET_PREFIX = "../../../";
 const PAGE_EDITION = {"date": "2026-12-31", "n": 1};
 let ownEdition = PAGE_EDITION && typeof PAGE_EDITION.date === 'string' && Number.isInteger(PAGE_EDITION.n)
@@ -2770,10 +2774,15 @@ function briefCard(brief, index, eager=true, pageIndex=0){
   // the badge only in the HTML. It sits on the image now rather than above the headline,
   // where a small uppercase line disappeared into the text.
   const choice = brief.editorsChoice === true
-    ? `<img class="brief-choice-badge" src="/assets/editorschoice.svg" alt="${escapeHTML(UI[LANG].brief_editors_choice)}" width="128" height="128" loading="lazy" decoding="async">`
+    ? (brief.reporter === 'bilge'
+      ? `<img class="brief-choice-badge" src="/assets/bilge.svg" alt="${escapeHTML(UI[LANG].brief_bilge)}" title="${escapeHTML(UI[LANG].brief_bilge)}" width="128" height="128" loading="lazy" decoding="async">`
+      : `<img class="brief-choice-badge" src="/assets/editorschoice.svg" alt="${escapeHTML(UI[LANG].brief_editors_choice)}" width="128" height="128" loading="lazy" decoding="async">`)
     : '';
-  el.innerHTML = `${media ? media.replace('<figure class="brief-media">',
-      `<figure class="brief-media">${choice}`) : ''}<div class="brief-content">
+  // Bilge's badge sits inside the picture link so clicking it opens the Brief.
+  const mediaHtml = media ? (brief.reporter === 'bilge' && mediaOpen
+    ? media.replace(mediaOpen, () => `${mediaOpen}${choice}`)
+    : media.replace('<figure class="brief-media">', () => `<figure class="brief-media">${choice}`)) : '';
+  el.innerHTML = `${mediaHtml}<div class="brief-content">
     ${media ? '' : choice}<h3 id="${escapeHTML(headingId)}">${heading}</h3>
     <p class="summary">${escapeHTML(localized(brief.summary))}</p>
     ${radarStampHTML(brief)}
