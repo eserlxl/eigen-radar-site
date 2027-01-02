@@ -3051,6 +3051,9 @@ function renderFilters(){
 function safeHref(url){
   try {
     const parsed = new URL(url);
+    // Readers get the address without tracking; the stored URL is left alone. Same rule as reader_href in site_pages.py.
+    if (/[?&]utm_/i.test(parsed.search))
+      parsed.search = parsed.search.slice(1).split('&').filter(pair=>!/^utm_/i.test(pair)).join('&');
     return (parsed.protocol==='http:' || parsed.protocol==='https:') && parsed.hostname &&
       !parsed.username && !parsed.password
       ? parsed.href : '';
