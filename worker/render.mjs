@@ -302,6 +302,13 @@ export function internalArticleUrl(value) {
   }
 }
 
+/** The address a reader follows, without utm_ tracking; same rule as reader_href in site_pages.py. */
+export function readerHref(url) {
+  const [, head, query, hash] = /^([^?#]*)(\?[^#]*)?(#.*)?$/s.exec(url);
+  const kept = (query || "").slice(1).split("&").filter((pair) => !/^utm_/i.test(pair)).join("&");
+  return head + (kept && `?${kept}`) + (hash || "");
+}
+
 export function localizedReferenceUrl(source, lang) {
   if (!source || typeof source !== "object") {
     return "";
@@ -547,7 +554,7 @@ function referencesHtml(sources, lang, occurrences) {
         const primaryLabel = UI[lang][`primary_${primary.kind}`];
         primaryHtml =
           `<div class="reference-primary"><span class="reference-kind">${esc(primaryLabel)}</span>` +
-          `<a class="external" href="${esc(primaryUrl, true)}" target="_blank" rel="noopener noreferrer external">` +
+          `<a class="external" href="${esc(readerHref(primaryUrl), true)}" target="_blank" rel="noopener noreferrer external">` +
           `<span class="reference-heading"><strong>${esc(primaryName)}</strong>` +
           `<span aria-hidden="true">·</span>` +
           `<time datetime="${esc(primaryDate, true)}">${esc(formatDate(primaryDate, lang))}</time></span>` +
@@ -557,7 +564,7 @@ function referencesHtml(sources, lang, occurrences) {
     items.push(
       `<li id="reference-${number}" tabindex="-1">` +
       `<span class="reference-kind${internal ? " internal" : ""}">${esc(kindLabel)}</span>` +
-      `<a${linkClass} href="${esc(url, true)}"${linkAttrs}>` +
+      `<a${linkClass} href="${esc(readerHref(url), true)}"${linkAttrs}>` +
       `<span class="reference-heading"><strong>${esc(source.name)}</strong>` +
       `<span aria-hidden="true">·</span>${dateHtml}</span>` +
       `<cite>${esc(title)}${marker}</cite></a>${primaryHtml}${backlinks}</li>`,
@@ -937,7 +944,7 @@ export function renderNewsCard(item, lang, index = 0) {
       : esc(displayDate);
   }
   const sourceHtml = url
-    ? `<a class="source external" href="${esc(url, true)}" target="_blank" rel="noopener noreferrer external">${esc(source)}</a>`
+    ? `<a class="source external" href="${esc(readerHref(url), true)}" target="_blank" rel="noopener noreferrer external">${esc(source)}</a>`
     : esc(source);
   const alsoReported = Array.isArray(item?.alsoReported) ? item.alsoReported : [];
   const alsoLinks = [];
@@ -951,7 +958,7 @@ export function renderNewsCard(item, lang, index = 0) {
     const otherLabel = displaySourceName(otherSrc, lang);
     if (otherUrl) {
       alsoLinks.push(
-        `<a class="external" href="${esc(otherUrl, true)}" target="_blank" rel="noopener noreferrer external">${esc(otherLabel)}</a>`,
+        `<a class="external" href="${esc(readerHref(otherUrl), true)}" target="_blank" rel="noopener noreferrer external">${esc(otherLabel)}</a>`,
       );
     } else if (otherLabel) {
       alsoLinks.push(esc(otherLabel));
@@ -964,7 +971,7 @@ export function renderNewsCard(item, lang, index = 0) {
     contextDate: validDate(editionDate) ? editionDate : null,
   });
   const sourceCta = url
-    ? `<a class="external" href="${esc(url, true)}" target="_blank" rel="noopener noreferrer external">${esc(u.source)}</a>`
+    ? `<a class="external" href="${esc(readerHref(url), true)}" target="_blank" rel="noopener noreferrer external">${esc(u.source)}</a>`
     : "";
   return `<article class="card">
 <div class="meta">${sourceHtml}${dateHtml ? `<span>·</span>${dateHtml}` : ""}</div>
